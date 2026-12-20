@@ -1,0 +1,88 @@
+<!-- =====================================================================
+     MASTERMIND INTRO — PART 1 of 3: paste inside <head>
+     (as high up as your platform allows)
+     ===================================================================== -->
+
+<!-- Brand font. "Clash Display" is free from Fontshare. To use your own font,
+     delete these two lines and change --mm-font below. -->
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
+
+<script>
+  /* Runs before the page paints, so the homepage never flashes.
+     It decides whether the intro plays on this visit (once per browser tab). */
+  (function () {
+    var KEY = 'mm-intro-seen'; // must match STORAGE_KEY in part 3
+    var html = document.documentElement;
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: still play */ }
+    html.classList.add('mm-intro-on', 'mm-intro-lock', 'mm-intro-cover');
+    // Safety net: if the part 3 script never starts (blocked or failed), show the site anyway.
+    setTimeout(function () {
+      if (!window.MM_INTRO_RUNNING) html.classList.remove('mm-intro-on', 'mm-intro-lock', 'mm-intro-cover');
+    }, 4000);
+  })();
+</script>
+
+<style>
+  /* ---------- EDIT YOUR BRAND HERE ---------- */
+  :root {
+    --mm-bg: #0A0A0A;          /* loader background */
+    --mm-ink: #FFFFFF;         /* big "M" and the other letters */
+    --mm-accent: #FF4D00;      /* the little "m" */
+    --mm-font: "Clash Display", "Satoshi", ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mm-weight: 700;          /* 600 = semibold, 700 = bold */
+    --mm-size: clamp(44px, 13vw, 168px); /* size of the finished "Mastermind" word */
+    --mm-tracking: -0.03em;    /* letter spacing of the finished word */
+  }
+  /* ------------------------------------------ */
+
+  /* Scroll lock while the intro plays */
+  html.mm-intro-lock,
+  html.mm-intro-lock body { overflow: hidden !important; }
+
+  /* Instant cover painted before the loader HTML exists (prevents a flash of the homepage) */
+  html.mm-intro-cover::before {
+    content: ""; position: fixed; inset: 0; z-index: 2147483646; background: var(--mm-bg);
+  }
+
+  /* The loader. Hidden unless the head script switched it on, so it's never shown without JS. */
+  #mm-intro { display: none; }
+  html.mm-intro-on #mm-intro {
+    display: block; position: fixed; inset: 0; z-index: 2147483647; overflow: hidden;
+    cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mm-intro__panel { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--mm-bg); }
+  .mm-intro__panel--top { top: 0; }
+  .mm-intro__panel--bottom { bottom: 0; }
+  .mm-intro__stage {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .mm-intro__word {
+    display: flex; align-items: baseline; white-space: nowrap;
+    font-family: var(--mm-font); font-weight: var(--mm-weight); font-size: var(--mm-size);
+    line-height: 1; color: var(--mm-ink);
+  }
+  .mm-intro__ch {
+    display: inline-block; opacity: 0; /* JS reveals each letter */
+    margin-right: var(--mm-tracking); will-change: transform;
+  }
+  .mm-intro__ch:last-child { margin-right: 0; }
+  .mm-intro__ch--big { z-index: 2; }
+  .mm-intro__ch--small { z-index: 1; color: var(--mm-accent); }
+
+  .mm-intro__hint {
+    position: absolute; left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom));
+    text-align: center; font: 500 11px/1 var(--mm-font); letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--mm-ink); opacity: 0;
+    animation: mm-hint 0.6s 0.9s ease forwards;
+  }
+  @keyframes mm-hint { to { opacity: 0.4; } }
+
+  /* Reduced-motion version: a plain fade of the logo */
+  #mm-intro.mm-intro--simple .mm-intro__ch { opacity: 1; }
+  #mm-intro.mm-intro--simple .mm-intro__word { opacity: 0; transition: opacity 0.6s ease; }
+  #mm-intro.mm-intro--simple.is-in .mm-intro__word { opacity: 1; }
+  #mm-intro.mm-intro--simple.is-out { opacity: 0; transition: opacity 0.5s ease; }
+</style>

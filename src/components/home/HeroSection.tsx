@@ -1,10 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { useIntroReveal } from "@/components/intro/useIntroReveal";
 
-const fadeUp = (delay: number) => ({
+// `ready` holds the entrance back until the intro loader starts revealing the page.
+const fadeUp = (delay: number, ready: boolean) => ({
   initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
+  animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
   transition: {
     duration: 0.6,
     delay,
@@ -13,6 +15,7 @@ const fadeUp = (delay: number) => ({
 });
 
 export function HeroSection() {
+  const ready = useIntroReveal();
   return (
     <section className="relative min-h-[78vh] flex items-center overflow-hidden">
       {/* Subtle background */}
@@ -24,7 +27,7 @@ export function HeroSection() {
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
         <motion.h1
-          {...fadeUp(0)}
+          {...fadeUp(0, ready)}
           className="text-5xl md:text-7xl font-bold leading-tight tracking-tight"
         >
           We turn film & ideas into{" "}
@@ -32,14 +35,14 @@ export function HeroSection() {
         </motion.h1>
 
         <motion.p
-          {...fadeUp(0.15)}
+          {...fadeUp(0.15, ready)}
           className="mt-6 text-lg md:text-xl text-gray-400 leading-relaxed mx-auto max-w-2xl"
         >
           Master Mind is a UK creative studio. Video editing, graphic design,
           and photography — original work, no templates.
         </motion.p>
 
-        <motion.div {...fadeUp(0.3)} className="mt-10 flex justify-center">
+        <motion.div {...fadeUp(0.3, ready)} className="mt-10 flex justify-center">
           <Button href="/contact" variant="primary" size="lg">
             Work with us →
           </Button>
