@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastermind intro: demo</title>
+<!-- =====================================================================
+     MASTERMIND INTRO — PART 1 of 3: paste inside <head>
+     (as high up as your platform allows)
+     ===================================================================== -->
+
+<!-- Brand font. "Clash Display" is free from Fontshare. To use your own font,
+     delete these two lines and change --mm-font below. -->
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
+
+<script>
+  /* Runs before the page paints, so the homepage never flashes.
+     It decides whether the intro plays on this visit (once per browser tab). */
+  (function () {
+    var KEY = 'mm-intro-seen'; // must match STORAGE_KEY in part 3
+    var html = document.documentElement;
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: still play */ }
+    html.classList.add('mm-intro-on', 'mm-intro-lock', 'mm-intro-cover');
+    // Safety net: if the part 3 script never starts (blocked or failed), show the site anyway.
+    setTimeout(function () {
+      if (!window.MM_INTRO_RUNNING) html.classList.remove('mm-intro-on', 'mm-intro-lock', 'mm-intro-cover');
+    }, 4000);
+  })();
+</script>
+
+<style>
+  /* ---------- EDIT YOUR BRAND HERE ---------- */
+  :root {
+    --mm-bg: #0A0A0A;          /* loader background */
+    --mm-ink: #FFFFFF;         /* big "M" and the other letters */
+    --mm-accent: #FF4D00;      /* the little "m" */
+    --mm-font: "Clash Display", "Satoshi", ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mm-weight: 700;          /* 600 = semibold, 700 = bold */
+    --mm-size: clamp(44px, 13vw, 168px); /* size of the finished "Mastermind" word */
+    --mm-tracking: -0.03em;    /* letter spacing of the finished word */
+  }
+  /* ------------------------------------------ */
+
+  /* Scroll lock while the intro plays */
+  html.mm-intro-lock,
+  html.mm-intro-lock body { overflow: hidden !important; }
+
+  /* Instant cover painted before the loader HTML exists (prevents a flash of the homepage) */
+  html.mm-intro-cover::before {
+    content: ""; position: fixed; inset: 0; z-index: 2147483646; background: var(--mm-bg);
+  }
+
+  /* The loader. Hidden unless the head script switched it on, so it's never shown without JS. */
+  #mm-intro { display: none; }
+  html.mm-intro-on #mm-intro {
+    display: block; position: fixed; inset: 0; z-index: 2147483647; overflow: hidden;
+    cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mm-intro__panel { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--mm-bg); }
+  .mm-intro__panel--top { top: 0; }
+  .mm-intro__panel--bottom { bottom: 0; }
+  .mm-intro__stage {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .mm-intro__word {
+    display: flex; align-items: baseline; white-space: nowrap;
+    font-family: var(--mm-font); font-weight: var(--mm-weight); font-size: var(--mm-size);
+    line-height: 1; color: var(--mm-ink);
+  }
+  .mm-intro__ch {
+    display: inline-block; opacity: 0; /* JS reveals each letter */
+    margin-right: var(--mm-tracking); will-change: transform;
+  }
+  .mm-intro__ch:last-child { margin-right: 0; }
+  .mm-intro__ch--big { z-index: 2; }
+  .mm-intro__ch--small { z-index: 1; color: var(--mm-accent); }
+
+  .mm-intro__hint {
+    position: absolute; left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom));
+    text-align: center; font: 500 11px/1 var(--mm-font); letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--mm-ink); opacity: 0;
+    animation: mm-hint 0.6s 0.9s ease forwards;
+  }
+  @keyframes mm-hint { to { opacity: 0.4; } }
+
+  /* Reduced-motion version: a plain fade of the logo */
+  #mm-intro.mm-intro--simple .mm-intro__ch { opacity: 1; }
+  #mm-intro.mm-intro--simple .mm-intro__word { opacity: 0; transition: opacity 0.6s ease; }
+  #mm-intro.mm-intro--simple.is-in .mm-intro__word { opacity: 1; }
+  #mm-intro.mm-intro--simple.is-out { opacity: 0; transition: opacity 0.5s ease; }
+</style>
+<style>
+  /* Demo homepage only: not part of the intro */
+  body { margin: 0; background: #f4f1ea; color: #0A0A0A; font-family: system-ui, sans-serif; }
+  .demo { min-height: 200vh; padding: 12vh 6vw; }
+  .demo h1 { font-size: clamp(40px, 8vw, 110px); line-height: .95; margin: 0 0 24px; letter-spacing: -.03em; }
+  .demo h1 span { color: #FF4D00; }
+  .demo button { font: inherit; padding: 12px 18px; border-radius: 999px; border: 1px solid #0A0A0A; background: none; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- =====================================================================
+     MASTERMIND INTRO — PART 2 of 3: paste right after the opening <body> tag
+     (the letters are created by the script in part 3 — change the word there)
+     ===================================================================== -->
+<div id="mm-intro" role="status" aria-label="Loading">
+  <div class="mm-intro__panel mm-intro__panel--top"></div>
+  <div class="mm-intro__panel mm-intro__panel--bottom"></div>
+  <div class="mm-intro__stage">
+    <div class="mm-intro__word" aria-hidden="true"></div>
+  </div>
+  <span class="mm-intro__hint" aria-hidden="true">Click or tap to skip</span>
+</div>
+<main class="demo">
+  <h1>We make brands <span>unforgettable.</span></h1>
+  <p>This is a stand-in homepage that sits under the intro.</p>
+  <button onclick="sessionStorage.removeItem('mm-intro-seen'); location.reload();">Replay intro</button>
+</main>
+<!-- =====================================================================
+     MASTERMIND INTRO — PART 3 of 3: paste just before the closing </body> tag
+     ===================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ================= SETTINGS YOU CAN CHANGE ================= */
+  var CONFIG = {
+    WORD: 'Mastermind',   // the word spelled at the end
+    BIG_INDEX: 0,         // which letter is the big character   (0 = first letter, the "M")
+    SMALL_INDEX: 6,       // which letter is the little accent character (6 = the "m" in "…ter-m-ind")
+    STORAGE_KEY: 'mm-intro-seen', // must match KEY in part 1
+
+    SPEED: 1,             // 1 = normal (about 3 s). 1.25 = faster, 0.8 = slower
+    MAX_WAIT: 5,          // seconds. The loader never stays longer than this (counted from page start)
+    HOLD: 0.25,           // seconds to rest on the finished logo before revealing the site
+    EXIT: 'slide',        // 'slide' = loader slides up, 'split' = loader opens top/bottom
+    EXIT_DURATION: 0.9,   // seconds for the reveal
+    BIG_SCALE_MAX: 3,     // how big the "M" gets while playing (relative to the finished word)
+    SMALL_SCALE: 1.35     // how big the little "m" is while playing (it shrinks back to 1 at the end)
+  };
+  /* =========================================================== */
+
+  var html = document.documentElement;
+  var root = document.getElementById('mm-intro');
+
+  // Already seen this visit (or part 2 missing) → remove the loader and stop.
+  if (!root || !html.classList.contains('mm-intro-on')) {
+    if (root && root.parentNode) root.parentNode.removeChild(root);
+    return;
+  }
+  window.MM_INTRO_RUNNING = true;
+  try { sessionStorage.setItem(CONFIG.STORAGE_KEY, '1'); } catch (e) {}
+
+  var gsap = window.gsap;
+  var word = root.querySelector('.mm-intro__word');
+  var reduced = !gsap || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var loaded = document.readyState === 'complete';
+  var leaving = false, finished = false;
+  var tl, idle, capTimer, backstop;
+
+  /* ---------- Build the letters ---------- */
+  var letters = Array.from(CONFIG.WORD).map(function (ch, i) {
+    var s = document.createElement('span');
+    s.className = 'mm-intro__ch' +
+      (i === CONFIG.BIG_INDEX ? ' mm-intro__ch--big' : '') +
+      (i === CONFIG.SMALL_INDEX ? ' mm-intro__ch--small' : '');
+    s.textContent = ch;
+    word.appendChild(s);
+    return s;
+  });
+  var big = letters[CONFIG.BIG_INDEX];
+  var small = letters[CONFIG.SMALL_INDEX];
+  var rest = letters.filter(function (l) { return l !== big && l !== small; });
+  root.setAttribute('aria-label', 'Loading ' + CONFIG.WORD);
+  html.classList.remove('mm-intro-cover'); // the real loader covers the page now
+
+  /* ---------- Skip / load / time-limit wiring ---------- */
+  function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip(); }
+  var startWidth = window.innerWidth;
+  function onResize() { if (Math.abs(window.innerWidth - startWidth) > 40) skip(); }
+  root.addEventListener('pointerdown', skip);
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('resize', onResize);
+  window.addEventListener('load', function () { loaded = true; maybeLeave(); });
+
+  // Hard limit: MAX_WAIT seconds after navigation started, whatever happens.
+  capTimer = setTimeout(skip, Math.max(0, CONFIG.MAX_WAIT * 1000 - performance.now()));
+  // Last-resort cleanup in case an animation can't finish (e.g. a script error).
+  backstop = setTimeout(cleanup, Math.max(0, CONFIG.MAX_WAIT * 1000 - performance.now()) + 3000);
+
+  function cleanup() {
+    if (finished) return;
+    finished = true;
+    clearTimeout(capTimer); clearTimeout(backstop);
+    root.removeEventListener('pointerdown', skip);
+    document.removeEventListener('keydown', onKey);
+    window.removeEventListener('resize', onResize);
+    if (tl) tl.kill();
+    if (idle) idle.kill();
+    if (root.parentNode) root.parentNode.removeChild(root);
+    html.classList.remove('mm-intro-on', 'mm-intro-lock', 'mm-intro-cover');
+    window.MM_INTRO_RUNNING = false;
+    // Your site can listen for this to start its own hero animations:
+    // document.addEventListener('mastermind:intro-done', function () { ... });
+    document.dispatchEvent(new CustomEvent('mastermind:intro-done'));
+  }
+
+  /* ======================================================================
+     REDUCED MOTION (or GSAP failed to load): simple fade of the logo
+     ====================================================================== */
+  var shownAt = performance.now();
+  if (reduced) {
+    root.classList.add('mm-intro--simple');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
+    maybeLeave();
+    return;
+  }
+
+  function simpleLeave() {
+    if (leaving || finished) return;
+    leaving = true;
+    root.classList.add('is-out');
+    setTimeout(cleanup, 550);
+  }
+
+  /* ======================================================================
+     FULL ANIMATION
+     ====================================================================== */
+  // Wait (briefly) for the brand font so letters are measured correctly.
+  var fontWait = document.fonts && document.fonts.ready
+    ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 700); })])
+    : Promise.resolve();
+
+  fontWait.then(function () {
+    if (leaving || finished) return;
+    try { buildTimeline(); } catch (err) { cleanup(); }
+  });
+
+  function buildTimeline() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var cs = getComputedStyle(word);
+    var fs = parseFloat(cs.fontSize);
+
+    // --- Measure glyphs (cap height of "M", x-height of "m") ---
+    var ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily;
+    var capH = ctx.measureText(big.textContent).actualBoundingBoxAscent || fs * 0.7;
+
+    // --- Where is the baseline inside each letter box? (for natural-looking squash) ---
+    var probe = document.createElement('i');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    big.appendChild(probe);
+    var bR = big.getBoundingClientRect();
+    var baseOff = probe.getBoundingClientRect().top - bR.top;
+    big.removeChild(probe);
+    var sR = small.getBoundingClientRect();
+
+    // --- Scene geometry (px). X is measured from screen centre, Y from the "floor" (negative = up) ---
+    var S = Math.max(1, Math.min(CONFIG.BIG_SCALE_MAX, (0.36 * vh) / capH, (0.4 * vw) / bR.width));
+    var hw = (bR.width * S) / 2;            // half width of the big M while playing
+    var topY = -capH * S;                   // top of the big M
+    var MS = CONFIG.SMALL_SCALE;
+    var wm = sR.width * MS;
+    var room = vw / 2 - hw - wm / 2 - vw * 0.04; // free space right of the big M
+    var u = Math.max(wm * 0.3, Math.min(wm * 1.1, room / 2.2));
+    var floorScreenY = vh / 2 + (capH * S) / 2;  // where the floor sits on screen
+    var shift = floorScreenY - (bR.top + baseOff); // move the word so the M is centred
+
+    var cx = vw / 2;
+    var bigX = function (X) { return cx + X - (bR.left + bR.width / 2); };
+    var smallX = function (X) { return cx + X - (sR.left + sR.width / 2); };
+
+    var P = { // little m positions
+      hide:   smallX(hw * 0.3),
+      peek:   smallX(hw + wm * 0.3),
+      top:    smallX(hw - wm * 0.55),
+      slide:  smallX(hw + u * 0.9),
+      b1:     smallX(hw + u * 1.6),
+      b2:     smallX(hw + u * 2.1)
+    };
+
+    var origin = '50% ' + baseOff + 'px';
+    gsap.set(letters, { transformOrigin: origin });
+    gsap.set(word, { y: shift });
+    gsap.set(big, { autoAlpha: 1, x: bigX(0), y: -(floorScreenY + 40), scaleX: S * 0.88, scaleY: S * 1.14 });
+    gsap.set(small, { autoAlpha: 0, x: P.hide, y: 0, zIndex: 1, scale: MS });
+    gsap.set(rest, { autoAlpha: 0, y: fs * 0.3, scale: 0.3 });
+
+    tl = gsap.timeline({ onComplete: onTimelineDone });
+    tl.timeScale(CONFIG.SPEED);
+
+    // Helpers -------------------------------------------------------------
+    // Squash on landing, then spring back to `base` scale over `settle` seconds.
+    function squash(el, base, at, amt, settle) {
+      tl.to(el, { scaleX: base * (1 + amt), scaleY: base * (1 - amt), duration: 0.07, ease: 'power2.out' }, at)
+        .to(el, { scaleX: base, scaleY: base, duration: settle || 0.35, ease: 'elastic.out(1, 0.45)' }, at + 0.07);
+    }
+    // Jump in an arc from its current Y to `toY`, peaking `height` px above the higher point.
+    function hop(el, toX, fromY, toY, height, dur, at) {
+      var peak = Math.min(fromY, toY) - height;
+      tl.to(el, { x: toX, duration: dur, ease: 'power1.inOut' }, at)
+        .to(el, { y: peak, duration: dur * 0.5, ease: 'power2.out' }, at)
+        .to(el, { y: toY, duration: dur * 0.5, ease: 'power2.in' }, at + dur * 0.5);
+    }
+
+    // 1. THE BIG M DROPS IN and lands with squash & stretch (0 – 0.75s) -----
+    tl.to(big, { y: 0, duration: 0.42, ease: 'power3.in' }, 0)
+      .to(big, { scaleX: S * 1.2, scaleY: S * 0.78, duration: 0.08, ease: 'power2.out' }, 0.42)
+      .to(big, { scaleX: S * 0.96, scaleY: S * 1.05, y: topY * 0.07, duration: 0.14, ease: 'power2.out' }, 0.5)
+      .to(big, { y: 0, duration: 0.12, ease: 'power2.in' }, 0.64);
+    squash(big, S, 0.76, 0.06);
+
+    // 2. LITTLE m PEEKS OUT from behind, then hops onto the top (0.6 – 1.25s)
+    tl.set(small, { autoAlpha: 1 }, 0.6)
+      .to(small, { x: P.peek, rotation: 12, duration: 0.22, ease: 'power2.out' }, 0.62)
+      .to(small, { rotation: -6, duration: 0.12, ease: 'sine.inOut' }, 0.86)   // "looks around"
+      .to(small, { scaleX: MS * 1.12, scaleY: MS * 0.85, rotation: 0, duration: 0.08, ease: 'power2.out' }, 0.98) // crouch
+      .set(small, { zIndex: 3 }, 1.04)
+      .to(small, { scaleX: MS * 0.92, scaleY: MS * 1.1, duration: 0.1 }, 1.04);
+    hop(small, P.top, 0, topY, fs * 0.6, 0.26, 1.04);
+    squash(small, MS, 1.3, 0.18);
+
+    // 3. BIG M WOBBLES, little m slides down its side and bounces away (1.35 – 2.0s)
+    tl.to(big, { keyframes: [
+        { rotation: 7, duration: 0.12, ease: 'power2.out' },
+        { rotation: -5, duration: 0.14, ease: 'sine.inOut' },
+        { rotation: 3, duration: 0.12, ease: 'sine.inOut' },
+        { rotation: 0, duration: 0.14, ease: 'sine.out' }
+      ] }, 1.36)
+      .to(small, { x: P.slide, y: 0, rotation: 28, duration: 0.26, ease: 'power2.in' }, 1.42)
+      .to(small, { rotation: 0, duration: 0.2, ease: 'back.out(3)' }, 1.68);
+    squash(small, MS, 1.68, 0.2);
+    hop(small, P.b1, 0, 0, fs * 0.4, 0.17, 1.72);
+    squash(small, MS, 1.89, 0.15);
+    hop(small, P.b2, 0, 0, fs * 0.18, 0.12, 1.91);
+
+    // 4. BOUNCE IN RHYTHM: M, m, M (2.0 – 2.35s) ---------------------------
+    hop(big, bigX(0), 0, 0, capH * S * 0.07, 0.14, 1.98);
+    squash(big, S, 2.12, 0.06, 0.2);
+    hop(small, P.b2, 0, 0, fs * 0.32, 0.14, 2.06);
+    squash(small, MS, 2.2, 0.14, 0.13);
+    hop(big, bigX(0), 0, 0, capH * S * 0.07, 0.14, 2.2);
+
+    // 5. ENDING: everyone to their seat, the rest of the letters pop in (2.4 – 3.25s)
+    tl.to(small, { scaleX: MS * 1.15, scaleY: MS * 0.85, duration: 0.07 }, 2.4)
+      .to(small, { scaleX: 1, scaleY: 1, rotation: -360, duration: 0.42, ease: 'power2.inOut' }, 2.47);
+    hop(small, 0, 0, 0, fs * 0.9, 0.42, 2.47);
+    squash(small, 1, 2.89, 0.15);
+    tl.to(big, { x: 0, y: 0, scaleX: 1, scaleY: 1, rotation: 0, duration: 0.4, ease: 'power3.inOut' }, 2.4)
+      .to(word, { y: 0, duration: 0.4, ease: 'power3.inOut' }, 2.4)
+      .to(rest, { autoAlpha: 1, y: 0, scale: 1, duration: 0.36, ease: 'back.out(2.6)', stagger: 0.025 }, 2.72);
+  }
+
+  /* ---------- After the animation: wait for the page if needed ---------- */
+  function onTimelineDone() {
+    if (!loaded && !leaving) {
+      // Still loading → the little m keeps bouncing gently until the page is ready.
+      idle = gsap.timeline({ repeat: -1, repeatDelay: 0.15 })
+        .to(small, { y: -parseFloat(getComputedStyle(word).fontSize) * 0.18, duration: 0.22, ease: 'power2.out' })
+        .to(small, { y: 0, duration: 0.22, ease: 'power2.in' })
+        .to(small, { scaleX: 1.12, scaleY: 0.88, duration: 0.06, yoyo: true, repeat: 1 });
+    }
+    maybeLeave();
+  }
+
+  function maybeLeave() {
+    if (!loaded) return;
+    if (reduced) {
+      // Simple mode: show the logo for at least 1.2 s, then fade out.
+      setTimeout(simpleLeave, Math.max(0, 1200 - (performance.now() - shownAt)));
+    } else if (tl && tl.progress() === 1) {
+      leave(CONFIG.HOLD);
+    }
+  }
+
+  // Click/tap, Escape key, window resize or the time limit → jump to the logo and reveal.
+  function skip() {
+    if (leaving || finished) return;
+    if (reduced) return simpleLeave();
+    if (tl) tl.progress(1, true); // jump to the final logo (without re-running onComplete)
+    leave(0.05);
+  }
+
+  /* ---------- Reveal the homepage ---------- */
+  function leave(delay) {
+    if (leaving || finished) return;
+    leaving = true;
+    if (idle) { idle.kill(); gsap.to(small, { y: 0, scaleX: 1, scaleY: 1, duration: 0.15 }); }
+
+    var stage = root.querySelector('.mm-intro__stage');
+    var hint = root.querySelector('.mm-intro__hint');
+    var out = gsap.timeline({ delay: delay, onComplete: cleanup });
+    out.to(hint, { autoAlpha: 0, duration: 0.2 }, 0);
+
+    if (CONFIG.EXIT === 'split') {
+      out.to(stage, { scale: 0.92, autoAlpha: 0, duration: 0.35, ease: 'power2.in' }, 0)
+         .to('.mm-intro__panel--top', { yPercent: -100, duration: CONFIG.EXIT_DURATION, ease: 'power4.inOut' }, 0.2)
+         .to('.mm-intro__panel--bottom', { yPercent: 100, duration: CONFIG.EXIT_DURATION, ease: 'power4.inOut' }, 0.2);
+    } else {
+      out.to(stage, { y: -window.innerHeight * 0.08, autoAlpha: 0, duration: CONFIG.EXIT_DURATION * 0.6, ease: 'power2.in' }, 0)
+         .to(root, { yPercent: -100, duration: CONFIG.EXIT_DURATION, ease: 'power4.inOut' }, 0.05);
+    }
+  }
+})();
+</script>
+</body>
+</html>
