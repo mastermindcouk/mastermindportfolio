@@ -132,11 +132,24 @@ Paste the three parts **in order**, site-wide (all pages), so the intro plays on
 
 Do this on every page, or in your shared header/footer include.
 
-### Next.js / React (this repo)
-These snippets are built for plain HTML pages. In a React app, the script removing the loader's DOM node conflicts with React's hydration. So it should be ported into a small client component:
-- Install GSAP from npm.
-- Put the part 1 script in the root layout's `<head>`.
-- Add `suppressHydrationWarning` on `<html>`, because the head script adds classes to it.
-- Move the CSS into `globals.css`.
+### Next.js (this repo: already installed)
+This site already uses a React version of the same intro, in `src/components/intro/`:
 
-The animation code itself carries over unchanged.
+| File | What it does |
+|---|---|
+| `config.ts` | Word, timing, exit style and storage key, plus the tiny head script |
+| `intro.css` | Colours, font, size and all loader styles |
+| `IntroLoader.tsx` | The loader component and the animation (GSAP loads only when the intro plays) |
+| `useIntroReveal.ts` | A hook that returns `true` once the loader starts revealing the page |
+
+It's wired into `src/app/layout.tsx`:
+- The head script and the font link sit in `<head>`.
+- `<IntroLoader />` sits at the top of `<body>`.
+- `suppressHydrationWarning` is on `<html>`, because the head script adds classes to it before React loads.
+
+`HeroSection` uses `useIntroReveal()`, so the hero's fade-up plays as the curtain lifts instead of hidden behind it. Use the same hook for any other entrance animation:
+
+```tsx
+const ready = useIntroReveal();
+<motion.div initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : { opacity: 0 }} />
+```

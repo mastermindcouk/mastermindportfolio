@@ -1,0 +1,125 @@
+/* =====================================================================
+   MASTERMIND INTRO: styles
+   ===================================================================== */
+
+/* ---------- EDIT YOUR BRAND HERE ---------- */
+:root {
+  --mm-bg: #0a0a0a; /* loader background */
+  --mm-ink: #ffffff; /* big "M" and the other letters */
+  --mm-accent: #ff4d00; /* the little "m" */
+  --mm-font: "Clash Display", "Satoshi", var(--font-inter), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mm-weight: 700; /* 600 = semibold, 700 = bold */
+  --mm-size: clamp(44px, 13vw, 168px); /* size of the finished "Mastermind" word */
+  --mm-tracking: -0.03em; /* letter spacing of the finished word */
+}
+/* ------------------------------------------ */
+
+/* Scroll lock while the intro plays */
+html.mm-intro-lock,
+html.mm-intro-lock body {
+  overflow: hidden !important;
+}
+
+/* Instant cover painted before the loader is in place (prevents a flash of the homepage) */
+html.mm-intro-cover::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: var(--mm-bg);
+}
+
+/* Hidden unless the head script switched it on, so it never shows without JS */
+#mm-intro {
+  display: none;
+}
+html.mm-intro-on #mm-intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mm-intro__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--mm-bg);
+}
+.mm-intro__panel--top {
+  top: 0;
+}
+.mm-intro__panel--bottom {
+  bottom: 0;
+}
+.mm-intro__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mm-intro__word {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--mm-font);
+  font-weight: var(--mm-weight);
+  font-size: var(--mm-size);
+  line-height: 1;
+  color: var(--mm-ink);
+}
+.mm-intro__ch {
+  display: inline-block;
+  opacity: 0; /* the script reveals each letter */
+  margin-right: var(--mm-tracking);
+  will-change: transform;
+}
+.mm-intro__ch:last-child {
+  margin-right: 0;
+}
+.mm-intro__ch--big {
+  z-index: 2;
+}
+.mm-intro__ch--small {
+  z-index: 1;
+  color: var(--mm-accent);
+}
+
+.mm-intro__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  text-align: center;
+  font: 500 11px/1 var(--mm-font);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mm-ink);
+  opacity: 0;
+  animation: mm-hint 0.6s 0.9s ease forwards;
+}
+@keyframes mm-hint {
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* Reduced-motion version: a plain fade of the logo */
+#mm-intro.mm-intro--simple .mm-intro__ch {
+  opacity: 1;
+}
+#mm-intro.mm-intro--simple .mm-intro__word {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#mm-intro.mm-intro--simple.is-in .mm-intro__word {
+  opacity: 1;
+}
