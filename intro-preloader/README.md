@@ -132,6 +132,13 @@ Paste the three parts **in order**, site-wide (all pages), so the intro plays on
 
 Do this on every page, or in your shared header/footer include.
 
+### The live site (`index.html` at the repo root)
+Vercel serves the repo root as a static site (`vercel.json`: `framework: null`, `outputDirectory: "."`), so the live homepage is `index.html`. The three parts are pasted into it already, with these changes:
+- No Fontshare link: it uses **Sora**, which the page already loads.
+- Colours match the page: background `#101217`, letters `#FFFFFF`, little m `#b0255f` (the page's accent).
+
+To change them, edit the `--mm-*` variables near the top of `index.html`.
+
 ### Next.js (this repo: already installed)
 This site already uses a React version of the same intro, in `src/components/intro/`:
 

@@ -234,7 +234,7 @@ export function IntroLoader() {
 
       const P = {
         // little m positions
-        hide: smallX(hw * 0.3),
+        hide: smallX(hw - wm * 0.5), // tucked behind the right leg
         peek: smallX(hw + wm * 0.3),
         top: smallX(hw - wm * 0.55),
         slide: smallX(hw + u * 0.9),
@@ -275,7 +275,7 @@ export function IntroLoader() {
       squash(big, S, 0.76, 0.06);
 
       // 2. LITTLE m PEEKS OUT from behind, then hops onto the top (0.6 – 1.3s)
-      t.set(small, { autoAlpha: 1 }, 0.6)
+      t.to(small, { autoAlpha: 1, duration: 0.14, ease: "power1.in" }, 0.62) // fades in as it emerges
         .to(small, { x: P.peek, rotation: 12, duration: 0.22, ease: "power2.out" }, 0.62)
         .to(small, { rotation: -6, duration: 0.12, ease: "sine.inOut" }, 0.86) // "looks around"
         .to(small, { scaleX: MS * 1.12, scaleY: MS * 0.85, rotation: 0, duration: 0.08, ease: "power2.out" }, 0.98) // crouch
