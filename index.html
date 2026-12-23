@@ -385,6 +385,87 @@
 
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
 </style>
+<style>
+  /* =====================================================================
+     CLIENTS & WORK SECTION: styles (all class names start with "cw-")
+     ===================================================================== */
+  /* ---------- EDIT COLOURS HERE ---------- */
+  #clients {
+    --cw-bg: #101217;          /* section background (same as the intro loader) */
+    --cw-surface: #1a1d24;     /* logo boxes and cards */
+    --cw-line: rgba(255,255,255,.09);
+    --cw-ink: #ffffff;         /* headings and logos */
+    --cw-muted: #b5bac4;       /* body text */
+    --cw-accent: #b0255f;      /* buttons and highlights */
+    --cw-accent-hover: #c92d6d;
+    --cw-logo-rest: .6;        /* logo opacity before hover */
+  }
+  /* --------------------------------------- */
+
+  #clients{background:var(--cw-bg);color:var(--cw-muted)}
+  #clients h2,#clients h3{color:var(--cw-ink)}
+  #clients .sec-label{color:#f19ab9}
+  #clients .sec-head p{color:var(--cw-muted)}
+  .cw-block + .cw-block{margin-top:88px}
+
+  /* Filter buttons */
+  .cw-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+  .cw-filters[hidden]{display:none}
+  .cw-filters button{
+    font:inherit;font-weight:600;font-size:.92rem;min-height:40px;padding:8px 16px;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--cw-muted);border:1px solid rgba(255,255,255,.22);transition:border-color .15s,color .15s,background .15s;
+  }
+  .cw-filters button:hover{border-color:#fff;color:#fff}
+  .cw-filters button:focus-visible,.cw-card .btn:focus-visible,.cw-cta .btn:focus-visible{outline:2px solid #f19ab9;outline-offset:2px}
+  .cw-filters button[aria-pressed="true"]{background:#fff;color:#101217;border-color:#fff}
+
+  /* Logo wall: 4 per row on desktop, 3 on tablet, 2 on mobile, equal boxes */
+  .cw-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:1024px){ .cw-logos{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:640px){ .cw-logos{grid-template-columns:repeat(2,1fr);gap:10px} }
+  .cw-logo{
+    aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;padding:12% 14%;
+    background:var(--cw-surface);border:1px solid var(--cw-line);border-radius:var(--radius-sm,10px);
+  }
+  .cw-logo[hidden]{display:none}
+  .cw-logo img{
+    max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+    filter:brightness(0) invert(1); /* always white; for black logos on a light background use: brightness(0) */
+    opacity:var(--cw-logo-rest);transition:opacity .25s;
+  }
+  .cw-logo:hover img{opacity:1} /* brightens only: never returns to the client's colours */
+  .cw-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* Featured case studies */
+  .cw-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:1100px){ .cw-cards{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:640px){ .cw-cards{grid-template-columns:1fr} }
+  .cw-card{background:var(--cw-surface);border:1px solid var(--cw-line);border-radius:var(--radius,16px);overflow:hidden;display:flex;flex-direction:column}
+  .cw-card .cw-media{position:relative;aspect-ratio:16/10;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(176,37,95,.28),transparent 70%),#14161c;border-bottom:1px solid var(--cw-line)}
+  .cw-card .cw-media img{position:absolute;inset:16% 22%;width:56%;height:68%;object-fit:contain;filter:brightness(0) invert(1)} /* fixed frame so every card lines up */
+  .cw-card .cw-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .cw-card h3{font-size:1.08rem}
+  .cw-industry{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f19ab9}
+  .cw-card dl{margin:0;display:grid;gap:10px;flex:1}
+  .cw-card dt{font-size:.78rem;font-weight:700;color:var(--cw-ink)}
+  .cw-card dd{margin:2px 0 0;font-size:.92rem;line-height:1.55}
+  .cw-card .btn{margin-top:8px;align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+  .cw-card .btn:hover{background:var(--cw-accent);border-color:var(--cw-accent)}
+
+  /* Cards fade and slide up as they scroll into view (only when the script runs and motion is allowed) */
+  .cw-anim .cw-card{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+  .cw-anim .cw-card.cw-in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .cw-anim .cw-card{opacity:1;transform:none;transition:none} }
+
+  /* Call to action strip */
+  .cw-cta{margin-top:56px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    padding:32px 36px;border-radius:var(--radius,16px);background:linear-gradient(120deg,#b0255f,#7c1a43)}
+  .cw-cta p{margin:0;font-family:"Sora",system-ui,sans-serif;font-weight:600;color:#fff;font-size:clamp(1.3rem,2.6vw,1.9rem);letter-spacing:-.02em}
+  .cw-cta .btn{background:#fff;color:#101217;border-color:#fff}
+  .cw-cta .btn:hover{background:#101217;color:#fff;border-color:#101217}
+  @media (max-width:640px){ .cw-cta{padding:26px 22px} .cw-cta .btn{width:100%} }
+</style>
 </head>
 <body>
 <!-- =====================================================================
@@ -406,6 +487,7 @@
     <nav aria-label="Page sections">
       <a href="#results">Results</a>
       <a href="#services">Services</a>
+      <a href="#clients">Clients</a>
       <a href="#work">Our work</a>
       <a href="#pricing">Pricing</a>
       <a href="#process">How it works</a>
@@ -417,6 +499,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#results">Results</a>
     <a href="#services">Services</a>
+    <a href="#clients">Clients</a>
     <a href="#work">Our work</a>
     <a href="#pricing">Pricing</a>
     <a href="#process">How it works</a>
@@ -673,6 +756,117 @@
         <span>Established &amp; larger companies</span>
         <span>Training &amp; education providers</span>
       </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CLIENTS & WORK (logo wall, featured case studies, call to action)
+       - Add a logo: put a transparent PNG in /public/images/clients/ and copy one <li> line.
+         data-cat must be one of: hospitality, food, education, faith, other.
+       - Remove a logo: delete its <li> line.
+       - Logos are shown white via a CSS filter and never link to client websites.
+       ===================================================================== -->
+  <section id="clients" aria-labelledby="cw-title">
+    <div class="wrap">
+
+      <div class="cw-block">
+        <div class="sec-head">
+          <p class="sec-label">Clients</p>
+          <h2 id="cw-title">Brands we’ve worked with</h2>
+          <p>From hotels and restaurants to churches and consultancies, we help businesses look and sell better.</p>
+        </div>
+        <div class="cw-filters" role="group" aria-label="Filter clients by sector" hidden>
+          <button type="button" data-cw-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-cw-filter="hospitality" aria-pressed="false">Hospitality</button>
+          <button type="button" data-cw-filter="food" aria-pressed="false">Food</button>
+          <button type="button" data-cw-filter="education" aria-pressed="false">Education &amp; Business</button>
+          <button type="button" data-cw-filter="faith" aria-pressed="false">Faith &amp; Community</button>
+          <button type="button" data-cw-filter="other" aria-pressed="false">Other</button>
+        </div>
+        <p class="cw-status" role="status" aria-live="polite"></p>
+        <ul class="cw-logos" id="cwLogos">
+          <li class="cw-logo" data-cat="hospitality"><img src="/public/images/clients/lujo41-hotel.png" alt="Lujo41 Hotel" width="184" height="240" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="hospitality"><img src="/public/images/clients/moz-one.png" alt="Moz One Executive Guest Rooms" width="392" height="240" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="hospitality"><img src="/public/images/clients/airbnb-illusion.png" alt="Airbnb Illusion" width="480" height="180" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="food"><img src="/public/images/clients/dr-nama.png" alt="Dr. Nama" width="279" height="240" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="food"><img src="/public/images/clients/last-card.png" alt="Last Card" width="318" height="170" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="food"><img src="/public/images/clients/mollys-restaurant.png" alt="Molly’s Restaurant" width="201" height="240" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="education"><img src="/public/images/clients/double-dove.png" alt="Double Dove Consult" width="251" height="240" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="education"><img src="/public/images/clients/skytop-services.png" alt="Skytop Services" width="295" height="236" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="education"><img src="/public/images/clients/perfectionbiz.png" alt="Perfectionbiz Digital Agency" width="480" height="171" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="education"><img src="/public/images/clients/contribute-to-own.png" alt="Contribute to Own" width="480" height="121" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="faith"><img src="/public/images/clients/jesus-sanctuary.png" alt="Jesus Sanctuary Northampton" width="239" height="240" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="faith"><img src="/public/images/clients/rccg.png" alt="The Redeemed Christian Church of God" width="240" height="240" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="other"><img src="/public/images/clients/jamal.png" alt="Jamal" width="207" height="240" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="other"><img src="/public/images/clients/asher.png" alt="Asher" width="480" height="134" loading="lazy" decoding="async"></li>
+          <li class="cw-logo" data-cat="other"><img src="/public/images/clients/squad-7.png" alt="Squad 7" width="214" height="240" loading="lazy" decoding="async"></li>
+        </ul>
+        <!-- The Redeemed Christian Church of God appears as a client only: its logo is the church’s own, not a Mastermind design. -->
+      </div>
+
+      <div class="cw-block">
+        <div class="sec-head">
+          <p class="sec-label">Case studies</p>
+          <h2>Featured work</h2>
+        </div>
+        <!-- Featured cards: copy an <article> to add one. Replace the "coming soon" lines with the final copy. -->
+        <div class="cw-cards">
+          <article class="cw-card">
+            <div class="cw-media"><img src="/public/images/clients/lujo41-hotel.png" alt="Lujo41 Hotel" width="184" height="240" loading="lazy" decoding="async"></div>
+            <div class="cw-body">
+              <p class="cw-industry">Hospitality</p>
+              <h3>Lujo41 Hotel</h3>
+              <dl>
+                <div><dt>What we did</dt><dd>Project summary coming soon.</dd></div><!-- PLACEHOLDER copy -->
+                <div><dt>Result</dt><dd>Results coming soon.</dd></div><!-- PLACEHOLDER copy -->
+              </dl>
+              <a class="btn small" href="#work">View project</a><!-- PLACEHOLDER link: point this at the project page when it exists -->
+            </div>
+          </article>
+          <article class="cw-card">
+            <div class="cw-media"><img src="/public/images/clients/dr-nama.png" alt="Dr. Nama" width="279" height="240" loading="lazy" decoding="async"></div>
+            <div class="cw-body">
+              <p class="cw-industry">Food</p>
+              <h3>Dr. Nama</h3>
+              <dl>
+                <div><dt>What we did</dt><dd>Project summary coming soon.</dd></div><!-- PLACEHOLDER copy -->
+                <div><dt>Result</dt><dd>Results coming soon.</dd></div><!-- PLACEHOLDER copy -->
+              </dl>
+              <a class="btn small" href="#work">View project</a><!-- PLACEHOLDER link: point this at the project page when it exists -->
+            </div>
+          </article>
+          <article class="cw-card">
+            <div class="cw-media"><img src="/public/images/clients/jesus-sanctuary.png" alt="Jesus Sanctuary Northampton" width="239" height="240" loading="lazy" decoding="async"></div>
+            <div class="cw-body">
+              <p class="cw-industry">Faith &amp; Community</p>
+              <h3>Jesus Sanctuary Northampton</h3>
+              <dl>
+                <div><dt>What we did</dt><dd>Project summary coming soon.</dd></div><!-- PLACEHOLDER copy -->
+                <div><dt>Result</dt><dd>Results coming soon.</dd></div><!-- PLACEHOLDER copy -->
+              </dl>
+              <a class="btn small" href="#work">View project</a><!-- PLACEHOLDER link: point this at the project page when it exists -->
+            </div>
+          </article>
+          <article class="cw-card">
+            <div class="cw-media"><img src="/public/images/clients/last-card.png" alt="Last Card" width="318" height="170" loading="lazy" decoding="async"></div>
+            <div class="cw-body">
+              <p class="cw-industry">Food</p>
+              <h3>Last Card</h3>
+              <dl>
+                <div><dt>What we did</dt><dd>Project summary coming soon.</dd></div><!-- PLACEHOLDER copy -->
+                <div><dt>Result</dt><dd>Results coming soon.</dd></div><!-- PLACEHOLDER copy -->
+              </dl>
+              <button type="button" class="btn small" data-video="/public/images/last-card.mp4" data-title="Last Card — Promo Film">View project</button><!-- opens the Last Card promo film in the page’s video player -->
+            </div>
+          </article>
+        </div>
+
+        <div class="cw-cta">
+          <p>Your brand could be next.</p>
+          <a class="btn" href="#contact">Start a project</a>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1341,6 +1535,60 @@
          .to(root, { yPercent: -100, duration: CONFIG.EXIT_DURATION, ease: 'power4.inOut' }, 0.05);
     }
   }
+})();
+</script>
+<script>
+/* =====================================================================
+   CLIENTS & WORK SECTION: logo filters and card scroll animation
+   ===================================================================== */
+(function () {
+  var section = document.getElementById('clients');
+  if (!section) return;
+
+  // Category keys used by data-cat on each logo, and how they're announced.
+  var LABELS = {
+    all: 'all', hospitality: 'Hospitality', food: 'Food',
+    education: 'Education & Business', faith: 'Faith & Community', other: 'Other'
+  };
+
+  /* ---------- Logo filters ---------- */
+  var bar = section.querySelector('.cw-filters');
+  var buttons = bar.querySelectorAll('button');
+  var logos = section.querySelectorAll('.cw-logo');
+  var status = section.querySelector('.cw-status');
+  bar.hidden = false; // the filters only appear when this script runs
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-cw-filter');
+      var shown = 0;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      logos.forEach(function (li) {
+        var match = cat === 'all' || li.getAttribute('data-cat') === cat;
+        li.hidden = !match;
+        if (match) shown++;
+      });
+      status.textContent = cat === 'all'
+        ? 'Showing all ' + shown + ' clients'
+        : 'Showing ' + shown + ' ' + LABELS[cat] + ' client' + (shown === 1 ? '' : 's');
+    });
+  });
+
+  /* ---------- Featured cards fade and slide up as they scroll into view ---------- */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return; // cards simply stay visible
+  var cards = section.querySelectorAll('.cw-card');
+  section.classList.add('cw-anim');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var i = Array.prototype.indexOf.call(cards, e.target);
+      e.target.style.transitionDelay = (i % 4) * 0.08 + 's'; // slight stagger across a row
+      e.target.classList.add('cw-in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+  cards.forEach(function (c) { io.observe(c); });
 })();
 </script>
 </body>
