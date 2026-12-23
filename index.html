@@ -137,7 +137,9 @@
   .nav{display:flex;align-items:center;gap:24px;min-height:68px}
   .brand{display:inline-flex;align-items:center;gap:10px;font-family:"Sora",sans-serif;font-weight:700;font-size:1.02rem;color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
   .brand img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
-  .brand span{color:var(--muted);font-weight:500}
+  .brand-name{display:block;font-weight:700;line-height:1.15}
+  .brand-name small{display:block;margin-top:3px;font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:0}
+  @media (max-width:360px){ .nav{gap:12px} .nav .brand{gap:8px} .nav .brand-name small{font-size:.58rem} }
   .nav nav{display:flex;gap:4px;margin-left:auto}
   .nav nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.93rem;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
   .nav nav a:hover{color:var(--ink);background:var(--bg-2)}
@@ -329,7 +331,7 @@
   /* Mobile menu */
   .menu-btn{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;font-size:1.15rem;cursor:pointer;color:var(--ink)}
   .mobile-menu{display:none}
-  @media (max-width:940px){
+  @media (max-width:1020px){
     .nav nav{display:none}
     .menu-btn{display:inline-flex;margin-left:auto}
     .nav .btn.small{display:none}
@@ -341,7 +343,6 @@
   /* Footer */
   footer.site{background:var(--surface);border-top:1px solid var(--line);padding:56px 0 28px;color:var(--muted);font-size:.93rem}
   footer.site .brand{color:var(--ink);font-weight:700}
-  footer.site .brand span{color:var(--muted);font-weight:500}
   footer.site .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
   @media (max-width:760px){ footer.site .cols{grid-template-columns:1fr} }
   footer.site h4{font-family:"Sora",sans-serif;font-size:.9rem;font-weight:600;color:var(--ink);margin:0 0 12px}
@@ -379,7 +380,7 @@
 
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="/public/images/logo.png" alt="" width="34" height="34" />Mastermind <span>Agency</span></a>
+    <a class="brand" href="#top"><img src="/public/images/logo.png" alt="" width="34" height="34" /><b class="brand-name">MMAT <small>Mastermind Marketing Agency Tech</small></b></a>
     <nav aria-label="Page sections">
       <a href="#results">Results</a>
       <a href="#services">Services</a>
@@ -881,7 +882,7 @@
           <h2>Let's discuss your marketing</h2>
           <p>Tell us about your business and what you need support with each month. We'll reply with next steps and, where there's a fit, a scoped contract proposal — with no obligation.</p>
           <div class="contact-lines">
-            <div><small>Email</small><a href="mailto:info@mastermindagency.co.uk?subject=Contract%20enquiry%20—%20Mastermind%20Agency">info@mastermindagency.co.uk</a></div>
+            <div><small>Email</small><a href="mailto:info@mastermindagency.co.uk?subject=Contract%20enquiry%20—%20Mastermind%20Marketing%20Agency%20Tech%20(MMAT)">info@mastermindagency.co.uk</a></div>
             <div><small>Phone / WhatsApp</small><a href="https://wa.me/447867052592" target="_blank" rel="noopener">+44 7867 052592</a></div>
             <div><small>Location</small><span>Manchester, UK · Serving clients across the UK, Nigeria and internationally</span></div>
           </div>
@@ -920,7 +921,7 @@
   <div class="wrap">
     <div class="cols">
       <div class="about">
-        <a class="brand" href="#top"><img src="/public/images/logo.png" alt="" width="34" height="34" />Mastermind <span>Agency</span></a>
+        <a class="brand" href="#top"><img src="/public/images/logo.png" alt="" width="34" height="34" /><b class="brand-name">MMAT <small>Mastermind Marketing Agency Tech</small></b></a>
         <p>Your outsourced marketing department. Social media, content, design, websites, email and advertising, delivered monthly from Manchester.</p>
       </div>
       <div>
