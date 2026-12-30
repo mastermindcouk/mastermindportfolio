@@ -92,10 +92,33 @@
 <meta name="theme-color" content="#fafaf8" />
 <link rel="icon" type="image/png" href="/public/images/logo.png" />
 <link rel="apple-touch-icon" href="/public/images/logo.png" />
-<title>Mastermind Agency — Your Outsourced Marketing Department | Manchester, UK</title>
-<meta name="description" content="Mastermind Agency is a Manchester-based digital agency and your outsourced marketing department on a monthly contract: social media, content & video, design, websites, email and ads — for small businesses and large companies across the UK." />
+<title>Mastermind Marketing Agency Tech (MMAT) — Your Outsourced Marketing Department | Manchester, UK</title>
+<link rel="canonical" href="https://www.mastermindagency.co.uk/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.mastermindagency.co.uk/#business",
+  "name": "Mastermind Marketing Agency Tech (MMAT)",
+  "alternateName": "MMAT",
+  "url": "https://www.mastermindagency.co.uk",
+  "telephone": "+44 7867 052592",
+  "email": "info@mastermindagency.co.uk",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Manchester"
+    },
+    {
+      "@type": "Country",
+      "name": "United Kingdom"
+    }
+  ]
+}
+</script>
+<meta name="description" content="Mastermind Marketing Agency Tech (MMAT) is a Manchester-based digital agency and your outsourced marketing department on a monthly contract: social media, content & video, design, websites, email and ads — for small businesses and large companies across the UK." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Mastermind Agency — Your Outsourced Marketing Department" />
+<meta property="og:title" content="Mastermind Marketing Agency Tech (MMAT) — Your Outsourced Marketing Department" />
 <meta property="og:description" content="A Manchester-based digital agency providing social media, content and video, design, websites, email and advertising on a monthly contract." />
 <meta property="og:image" content="/public/images/mmlogo.png" />
 <meta name="twitter:card" content="summary" />
@@ -136,7 +159,9 @@
   .nav{display:flex;align-items:center;gap:24px;min-height:68px}
   .brand{display:inline-flex;align-items:center;gap:10px;font-family:"Sora",sans-serif;font-weight:700;font-size:1.02rem;color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
   .brand img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
-  .brand span{color:var(--muted);font-weight:500}
+  .brand-name{display:block;font-weight:700;line-height:1.15}
+  .brand-name small{display:block;margin-top:3px;font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:0}
+  @media (max-width:360px){ .nav{gap:12px} .nav .brand{gap:8px} .nav .brand-name small{font-size:.58rem} }
   .nav nav{display:flex;gap:4px;margin-left:auto}
   .nav nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.93rem;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
   .nav nav a:hover{color:var(--ink);background:var(--bg-2)}
@@ -179,6 +204,33 @@
     .hero{padding:56px 0 0}
   }
 
+  /* ---------- Moving strip of real work (hero) ---------- */
+  .reel{margin-top:56px;position:relative;overflow:hidden}
+  .reel-track{display:flex;gap:16px;width:max-content;padding:4px 8px;animation:reel 60s linear infinite}
+  .reel:hover .reel-track,.reel.paused .reel-track{animation-play-state:paused}
+  @keyframes reel{to{transform:translateX(-50%)}}
+  .reel-set{display:flex;gap:16px;margin:0;padding:0;list-style:none}
+  .reel-set li{width:232px;flex:none;text-align:left}
+  .reel-set img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:14px;background:var(--line)}
+  .reel-set span{display:block;margin-top:9px;color:var(--muted);font-weight:600;font-size:.84rem;line-height:1.35}
+  .reel-pause{display:block;margin:18px auto 0;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink-2);font:600 .8rem/1 "Manrope",sans-serif;padding:10px 18px;cursor:pointer}
+  @media (max-width:760px){ .reel{margin-top:40px} .reel-set li{width:168px} .reel-track,.reel-set{gap:12px} }
+  @media (prefers-reduced-motion: reduce){ .reel{overflow-x:auto} .reel-track{animation:none} .reel-set[aria-hidden],.reel-pause{display:none} }
+
+  /* ---------- Client logos ---------- */
+  section.brands{background:var(--dark);padding:72px 0}
+  .brands h2{color:#fff;text-align:center;font-size:clamp(1.6rem,3vw,2.1rem);font-weight:600;letter-spacing:-.028em;line-height:1.15}
+  .brands .sub{color:var(--dark-muted);text-align:center;margin-top:10px}
+  .brands ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .brands li{height:124px;border-radius:12px;background:var(--dark-2);display:flex;align-items:center;justify-content:center;padding:18px}
+  .brands img{max-width:100%;max-height:84px;width:auto;height:auto;object-fit:contain;opacity:.85;transition:opacity .2s}
+  .brands li:hover img{opacity:1}
+  @media (max-width:980px){ .brands ul{grid-template-columns:repeat(4,1fr)} }
+  @media (max-width:640px){ section.brands{padding:56px 0} .brands ul{grid-template-columns:repeat(3,1fr);gap:8px} .brands li{height:96px;padding:12px} .brands img{max-height:64px} }
+
+  /* Pictures beside text */
+  .side-pic{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius);display:block;margin-bottom:14px}
+
   /* ---------- Sections ---------- */
   section{padding:96px 0}
   section.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -202,6 +254,8 @@
   .case .meta{margin-top:18px;color:var(--muted);font-size:.88rem;font-weight:600}
   .case .metric{border-radius:12px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:200px;
     background:radial-gradient(420px 220px at 100% 0%, rgba(176,37,95,.35), transparent 70%),var(--dark);color:#fff}
+  .case .metric.photo{background:linear-gradient(rgba(16,18,23,.15),rgba(16,18,23,.88)),url(/public/images/site/last-card-celebration.webp) center/cover;min-height:260px}
+  .case .metric.photo span{color:#fff}
   .case .metric b{font-family:"Sora",sans-serif;font-weight:600;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.05;letter-spacing:-.03em}
   .case .metric span{font-weight:500;font-size:.95rem;color:var(--dark-muted)}
 
@@ -222,6 +276,10 @@
 
   /* Pricing */
   .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .promise{margin:20px 0 0;background:var(--accent-soft);border-radius:var(--radius);padding:26px 28px;text-align:center}
+  .promise h3{font-size:1.12rem;color:var(--accent);margin-bottom:8px}
+  .promise p{color:var(--ink);font-weight:600;margin:0 auto;max-width:60ch}
+  .promise p.small{color:var(--ink-2);font-weight:500;font-size:.92rem;margin-top:8px}
   @media (max-width:900px){ .pricing{grid-template-columns:1fr} }
   .price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
   .price-card.featured{border:2px solid var(--ink)}
@@ -328,7 +386,7 @@
   /* Mobile menu */
   .menu-btn{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;font-size:1.15rem;cursor:pointer;color:var(--ink)}
   .mobile-menu{display:none}
-  @media (max-width:940px){
+  @media (max-width:1020px){
     .nav nav{display:none}
     .menu-btn{display:inline-flex;margin-left:auto}
     .nav .btn.small{display:none}
@@ -340,7 +398,6 @@
   /* Footer */
   footer.site{background:var(--surface);border-top:1px solid var(--line);padding:56px 0 28px;color:var(--muted);font-size:.93rem}
   footer.site .brand{color:var(--ink);font-weight:700}
-  footer.site .brand span{color:var(--muted);font-weight:500}
   footer.site .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
   @media (max-width:760px){ footer.site .cols{grid-template-columns:1fr} }
   footer.site h4{font-family:"Sora",sans-serif;font-size:.9rem;font-weight:600;color:var(--ink);margin:0 0 12px}
@@ -366,7 +423,7 @@
      CLIENTS & WORK SECTION: styles (all class names start with "cw-")
      ===================================================================== */
   /* ---------- EDIT COLOURS HERE ---------- */
-  #clients {
+  #clients-work {
     --cw-bg: #101217;          /* section background (same as the intro loader) */
     --cw-surface: #1a1d24;     /* logo boxes and cards */
     --cw-line: rgba(255,255,255,.09);
@@ -378,10 +435,10 @@
   }
   /* --------------------------------------- */
 
-  #clients{background:var(--cw-bg);color:var(--cw-muted)}
-  #clients h2,#clients h3{color:var(--cw-ink)}
-  #clients .sec-label{color:#f19ab9}
-  #clients .sec-head p{color:var(--cw-muted)}
+  #clients-work{background:var(--cw-bg);color:var(--cw-muted)}
+  #clients-work h2,#clients-work h3{color:var(--cw-ink)}
+  #clients-work .sec-label{color:#f19ab9}
+  #clients-work .sec-head p{color:var(--cw-muted)}
   .cw-block + .cw-block{margin-top:88px}
 
   /* Filter buttons */
@@ -459,28 +516,29 @@
 
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="/public/images/logo.png" alt="" width="34" height="34" />Mastermind <span>Agency</span></a>
+    <a class="brand" href="#top"><img src="/public/images/logo.png" alt="" width="34" height="34" /><b class="brand-name">MMAT <small>Mastermind Marketing Agency Tech</small></b></a>
     <nav aria-label="Page sections">
       <a href="#results">Results</a>
       <a href="#services">Services</a>
-      <a href="#clients">Clients</a>
+      <a href="#clients-work">Clients</a>
       <a href="#work">Our work</a>
       <a href="#pricing">Pricing</a>
       <a href="#process">How it works</a>
       <a href="#faq">FAQ</a>
     </nav>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
-    <a class="btn small" href="#contact">Book a free audit</a>
+    <a class="btn small" href="#contact">Get your free check</a>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#results">Results</a>
     <a href="#services">Services</a>
-    <a href="#clients">Clients</a>
+    <a href="#clients-work">Clients</a>
     <a href="#work">Our work</a>
     <a href="#pricing">Pricing</a>
     <a href="#process">How it works</a>
+    <a href="#about">About</a>
     <a href="#faq">FAQ</a>
-    <a href="#contact">Book a free audit</a>
+    <a href="#contact">Get your free check</a>
   </div>
 </header>
 
@@ -489,15 +547,43 @@
   <!-- HERO -->
   <div class="hero">
     <div class="wrap">
-      <span class="promo-pill"><i></i> New Year offer: reduced rates for new clients</span>
+      <span class="promo-pill"><i></i> Free check: 3 places you could be losing bookings</span>
       <span class="kicker">Manchester-based · Serving clients across the UK</span>
       <h1>Your outsourced marketing department, <span class="accent">on contract.</span></h1>
-      <p class="lede">Mastermind Agency gives growing businesses a complete marketing function without the cost of an in-house team. Social media, content and video, design, websites, email and advertising — planned, produced and reported every month under a single agreement, by one accountable team.</p>
+      <p class="lede">When your business gets busy, your marketing is the first thing to stop. We run it for you every month with one aim: more calls, messages and bookings from local people. We record where you are on day 1 and show you what changed each month.</p>
       <div class="cta-row">
-        <a class="btn" href="#contact">Book a free mini audit</a>
+        <a class="btn" href="#contact">Get your free check</a>
         <a class="btn ghost" href="#pricing">View pricing</a>
       </div>
-      <p class="note">Every engagement begins with a free mini audit, followed by a scoped monthly contract with a three-month initial term — so you can judge us on results.</p>
+      <p class="note">It starts with the free check. Plans are then from £399 a month, for 3 months to start.</p>
+    </div>
+    <!-- Moving strip of real client work. To change a picture, edit BOTH lists. -->
+    <div class="reel" id="reel" role="group" aria-label="Examples of our work">
+      <div class="reel-track">
+        <ul class="reel-set">
+          <li><img src="/public/images/site/last-card-room.webp" alt="Last Card restaurant dressed for a birthday dinner" width="560" height="700" decoding="async" /><span>Last Card, promo film</span></li>
+          <li><img src="/public/images/site/life-is-good-ad.webp" alt="Recruitment advert for Life Is Good Global Care showing a smiling nurse" width="560" height="700" decoding="async" /><span>Life Is Good Global Care, recruitment ad</span></li>
+          <li><img src="/public/images/site/last-card-food.webp" alt="Grilled meat with peppers and onions from the Last Card film" width="560" height="700" decoding="async" /><span>Last Card, food content</span></li>
+          <li><img src="/public/images/site/training-theatre-poster.webp" alt="Poster for The Training Theatre reading Stay relevant, stay competitive, keep learning" width="560" height="700" decoding="async" /><span>The Training Theatre, poster</span></li>
+          <li><img src="/public/images/site/last-card-halloween.webp" alt="Halloween party artwork for Last Card" width="560" height="700" decoding="async" /><span>Last Card, event promotion</span></li>
+          <li><img src="/public/images/site/window-portrait.webp" alt="Man in a white shirt standing by window blinds" width="560" height="700" decoding="async" /><span>Portrait, photography</span></li>
+          <li><img src="/public/images/site/last-card-table.webp" alt="Restaurant table set with flowers and rose petals" width="560" height="700" decoding="async" /><span>Last Card, venue content</span></li>
+          <li><img src="/public/images/site/motorway.webp" alt="Motorway under a dramatic sky" width="560" height="700" decoding="async" /><span>Landscape, photography</span></li>
+        </ul>
+        <ul class="reel-set" aria-hidden="true">
+          <li><img src="/public/images/site/last-card-room.webp" alt="" width="560" height="700" decoding="async" /><span>Last Card, promo film</span></li>
+          <li><img src="/public/images/site/life-is-good-ad.webp" alt="" width="560" height="700" decoding="async" /><span>Life Is Good Global Care, recruitment ad</span></li>
+          <li><img src="/public/images/site/last-card-food.webp" alt="" width="560" height="700" decoding="async" /><span>Last Card, food content</span></li>
+          <li><img src="/public/images/site/training-theatre-poster.webp" alt="" width="560" height="700" decoding="async" /><span>The Training Theatre, poster</span></li>
+          <li><img src="/public/images/site/last-card-halloween.webp" alt="" width="560" height="700" decoding="async" /><span>Last Card, event promotion</span></li>
+          <li><img src="/public/images/site/window-portrait.webp" alt="" width="560" height="700" decoding="async" /><span>Portrait, photography</span></li>
+          <li><img src="/public/images/site/last-card-table.webp" alt="" width="560" height="700" decoding="async" /><span>Last Card, venue content</span></li>
+          <li><img src="/public/images/site/motorway.webp" alt="" width="560" height="700" decoding="async" /><span>Landscape, photography</span></li>
+        </ul>
+      </div>
+      <button type="button" class="reel-pause" id="reelPause" aria-pressed="false">Pause</button>
+    </div>
+    <div class="wrap">
       <div class="clients">
         <span class="eyebrow">Trusted by</span>
         <div class="row">
@@ -552,7 +638,7 @@
             </div>
             <p class="meta">Social growth &amp; promo content · Restaurant / hospitality</p>
           </div>
-          <div class="metric"><b>Orders +70%</b><span>Plus +1,000 followers in 3 months</span></div>
+          <div class="metric photo"><b>Orders +70%</b><span>Plus +1,000 followers in 3 months</span></div>
         </article>
         <article class="case">
           <div>
@@ -572,13 +658,35 @@
     </div>
   </section>
 
+  <!-- CLIENT LOGOS: always one colour, never linked. To add one, copy an <li> line. -->
+  <section class="brands" id="clients" aria-labelledby="brandsTitle">
+    <div class="wrap">
+      <h2 id="brandsTitle">Brands we've worked with</h2>
+      <p class="sub">From restaurants and hotels to churches and consultancies.</p>
+      <ul>
+        <li><img src="/public/images/clients/last-card.webp" alt="Last Card" width="318" height="170" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/lujo41-hotel.webp" alt="Lujo41 Hotel" width="184" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/double-dove.webp" alt="Double Dove Consult" width="251" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/skytop-services.webp" alt="Skytop Services" width="295" height="236" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/perfectionbiz.webp" alt="Perfectionbiz Digital Agency" width="480" height="171" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/moz-one.webp" alt="Moz One Executive Guest Rooms" width="392" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/asher.webp" alt="ASHERS" width="480" height="134" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/jamal.webp" alt="Jamal" width="207" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/dr-nama.webp" alt="Dr. Nama" width="279" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/jesus-sanctuary.webp" alt="Jesus Sanctuary Northampton" width="239" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/rccg.webp" alt="The Redeemed Christian Church of God" width="240" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/airbnb-illusion.webp" alt="Airbnb Illusion" width="480" height="180" loading="lazy" decoding="async" /></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- SERVICES -->
   <section id="services" class="band">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">Services</p>
         <h2>Everything digital, under one monthly agreement</h2>
-        <p>Each contract combines the services your business needs, delivered on a monthly schedule with clear reporting. Choose a single service or entrust us with your entire digital operation.</p>
+        <p>Each contract combines the services your business needs, delivered on a monthly schedule with clear reporting. Choose 1 of 3 simple packages, with the work and the price agreed in writing.</p>
       </div>
       <div class="services">
         <article class="svc">
@@ -606,16 +714,16 @@
           <ul><li>Business &amp; e-commerce websites</li><li>Redesign &amp; optimisation</li><li>Maintenance &amp; updates included</li></ul>
         </article>
         <article class="svc">
-          <div class="top"><span class="num">05</span><span class="tag">Monthly</span></div>
-          <h3>Email Marketing &amp; Automation</h3>
-          <p>Campaigns and automated customer journeys that nurture leads into customers — with follow-ups that never depend on someone remembering to send them.</p>
-          <ul><li>Email campaigns &amp; newsletters</li><li>Automated follow-up sequences</li><li>Lead nurturing workflows</li></ul>
+          <div class="top"><span class="num">05</span><span class="tag">In Marketing + Regulars</span></div>
+          <h3>Email to Your Regulars</h3>
+          <p>Bring past customers back. People choose to join your list with a QR code, and we write and send the emails for you.</p>
+          <ul><li>QR code card for sign-ups</li><li>2 emails a month</li><li>1 "come back" offer a month</li></ul>
         </article>
         <article class="svc">
-          <div class="top"><span class="num">06</span><span class="tag">Monthly</span></div>
-          <h3>Advertising &amp; Business Automation</h3>
-          <p>Paid campaigns managed for leads and sales, plus communication automation — SMS reminders and customer messaging systems built on platforms such as Twilio.</p>
-          <ul><li>Facebook &amp; Instagram Ads</li><li>Lead generation campaigns</li><li>SMS &amp; appointment reminders</li></ul>
+          <div class="top"><span class="num">06</span><span class="tag">Quoted separately</span></div>
+          <h3>Advertising</h3>
+          <p>Facebook and Instagram adverts, planned and managed to bring in enquiries. You pay the platform directly for the adverts themselves.</p>
+          <ul><li>Facebook &amp; Instagram Ads</li><li>Lead generation campaigns</li><li>Clear monthly results</li></ul>
         </article>
       </div>
     </div>
@@ -627,58 +735,60 @@
       <div class="sec-head center">
         <p class="sec-label">Pricing</p>
         <h2>Transparent monthly pricing</h2>
-        <p>Every contract begins with a free mini audit, so the scope fits your business before you commit. New clients joining under our New Year offer receive a reduced rate for their first three months, after which the standard rate applies.</p>
+        <p>Start with a free check of 3 places you could be losing bookings. Then choose a plan, with the work and the price in writing before you commit.</p>
       </div>
       <div class="pricing">
-        <article class="price-card">
-          <span class="plan">For small businesses</span>
-          <h3>Starter Retainer</h3>
-          <p class="price">£300–£500 <small>/ month</small></p>
-          <span class="offer">Reduced rate for your first 3 months</span>
-          <p class="desc">For businesses that need their social media and content handled properly every week, without hiring in-house.</p>
-          <ul>
-            <li>Social media management &amp; scheduling</li>
-            <li>Content planned around your offers</li>
-            <li>Design for posts, offers &amp; print</li>
-            <li>Google profile kept up to date</li>
-            <li>Monthly performance report</li>
-          </ul>
-          <a class="btn" href="#contact">Request a quote</a>
-        </article>
         <article class="price-card featured">
-          <span class="ribbon">Most popular</span>
-          <span class="plan">Full marketing department</span>
-          <h3>Growth Retainer</h3>
-          <p class="price">From £500 <small>/ month</small></p>
-          <span class="offer">Reduced rate for your first 3 months</span>
-          <p class="desc">Your full outsourced marketing department — content, video, email and ads working together on one plan.</p>
+          <span class="plan">For small businesses</span>
+          <h3>Monthly Marketing</h3>
+          <p class="price">£399 <small>/ month</small></p>
+          <p class="desc">Your marketing run for you every month, with one aim: more calls, messages and bookings.</p>
           <ul>
-            <li class="lead">Everything in Starter, plus:</li>
-            <li>Video &amp; reels production</li>
-            <li>Email campaigns &amp; follow-up automation</li>
-            <li>Facebook &amp; Instagram ads management</li>
-            <li>Website care &amp; updates included</li>
-            <li>Monthly plan informed by results</li>
+            <li>Fresh reasons to visit every week: 8 posts and 2 videos a month</li>
+            <li>Scheduling and replies on 2 platforms</li>
+            <li>1 promotion design</li>
+            <li>Google profile kept up to date</li>
+            <li>Small website updates</li>
+            <li>Your calls, messages and bookings, compared with day 1</li>
           </ul>
-          <a class="btn" href="#contact">Request a quote</a>
+          <a class="btn" href="#contact">Get your free check</a>
         </article>
         <article class="price-card">
-          <span class="plan">Events &amp; campaigns</span>
-          <h3>Growth + Events</h3>
-          <p class="price">From £800 <small>/ month</small></p>
-          <span class="offer">Reduced rate for your first 3 months</span>
-          <p class="desc">For restaurants, venues and larger companies that need campaigns and events planned, promoted and filmed.</p>
+          <span class="plan">Bring customers back</span>
+          <h3>Marketing + Regulars</h3>
+          <p class="price">£599 <small>/ month</small></p>
+          <p class="desc">Monthly Marketing, plus a simple way to bring past customers back.</p>
           <ul>
-            <li class="lead">Everything in Growth, plus:</li>
-            <li>Event concepts, planning &amp; promotion</li>
-            <li>Event filming &amp; recap edits</li>
-            <li>Campaign creative end to end</li>
-            <li>Priority turnaround</li>
+            <li class="lead">Everything in Monthly Marketing, plus:</li>
+            <li>A QR code card, so customers can choose to join your email list</li>
+            <li>2 emails a month to your list, for up to 250 people</li>
+            <li>1 "come back" offer a month, designed and sent</li>
+            <li>A simple count of who joined and who used the offer</li>
           </ul>
-          <a class="btn" href="#contact">Request a quote</a>
+          <a class="btn" href="#contact">Ask about Regulars</a>
+        </article>
+        <article class="price-card">
+          <span class="plan">For restaurants and venues</span>
+          <h3>Marketing + Events</h3>
+          <p class="price">£899 <small>/ month</small></p>
+          <p class="desc">An event at your own venue, planned, promoted and filmed by us, on top of your monthly marketing.</p>
+          <ul>
+            <li class="lead">Everything in Monthly Marketing, plus:</li>
+            <li>1 small event a month, planned for up to 50 guests</li>
+            <li>Flyers, posters and table cards</li>
+            <li>Online promotion before the event</li>
+            <li>1 person there to help on the day</li>
+            <li>Photos and a short recap video</li>
+          </ul>
+          <a class="btn" href="#contact">Ask about events</a>
         </article>
       </div>
-      <p class="price-note">Your exact rate depends on scope and is confirmed in writing before you decide. Contracts have a three-month initial term, then continue on a rolling monthly basis. Standalone website builds are also available from £800, with optional monthly care.</p>
+      <div class="promise">
+        <h3>Our promise</h3>
+        <p>If we miss anything on your agreed plan for the month, we'll finish it free and take £40 off your next month.</p>
+        <p class="small">This applies when you've sent us what we need and approved the plan on time.</p>
+      </div>
+      <p class="price-note">Plans run for 3 months to start, then month by month. Regulars and an event together are £1,099 a month. Adverts, larger events and website builds (from £800) are quoted separately. For events, you pay directly for food, performers, venue hire and licences.</p>
     </div>
   </section>
 
@@ -696,13 +806,13 @@
             <li>A monthly content &amp; campaign plan</li>
             <li>Posts, designs and videos produced and published</li>
             <li>Your Google profile and listings kept current</li>
-            <li>Customer replies, offers and promotions managed</li>
+            <li>Replies to messages and comments on 2 platforms</li>
           </ul>
         </div>
         <div class="included-card">
           <h3>Measured, not guessed</h3>
           <ul>
-            <li>A clear monthly report on the numbers that matter</li>
+            <li>Your calls, messages and bookings, compared with day 1</li>
             <li>Next month's plan adjusted to what worked</li>
             <li>One consistent team that knows your business</li>
             <li>Everything scoped and priced in writing, up front</li>
@@ -719,8 +829,10 @@
         <p class="sec-label">Who we work with</p>
         <h2>From small businesses to established companies</h2>
         <p>We work on contract with organisations across the UK that want a dependable digital partner — a care provider that needs recruitment creative every month, a restaurant building its audience and orders, a growing firm whose marketing has outgrown in-house efforts, or a larger company that needs reliable content and design capacity without adding headcount.</p>
-        <p>If your business needs marketing, content, design, web or automation delivered consistently and measured properly, a Mastermind contract is designed for you. Over more than five years we have served 50+ clients and delivered 200+ projects.</p>
+        <p>If your business needs marketing, content, design or web support delivered consistently and measured properly, a Mastermind contract is designed for you. Over more than five years we have served 50+ clients and delivered 200+ projects.</p>
       </div>
+      <div>
+        <img class="side-pic" src="/public/images/site/last-card-rice.webp" alt="Plate of fried rice from our Last Card restaurant content" width="720" height="500" loading="lazy" decoding="async" />
       <div class="sectors" aria-label="Sectors we serve">
         <span>Care homes &amp; healthcare staffing</span>
         <span>Hospitality &amp; food businesses</span>
@@ -730,6 +842,7 @@
         <span>IT &amp; technology companies</span>
         <span>Established &amp; larger companies</span>
         <span>Training &amp; education providers</span>
+      </div>
       </div>
     </div>
   </section>
@@ -741,7 +854,7 @@
        - Remove a logo: delete its <li> line.
        - Logos are shown white via a CSS filter and never link to client websites.
        ===================================================================== -->
-  <section id="clients" aria-labelledby="cw-title">
+  <section id="clients-work" aria-labelledby="cw-title">
     <div class="wrap">
 
       <div class="cw-block">
@@ -1026,6 +1139,28 @@
     </div>
   </section>
 
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap who">
+      <div>
+        <p class="sec-label">About us</p>
+        <h2>About Mastermind Marketing Agency Tech (MMAT)</h2>
+        <p>Mastermind Marketing Agency Tech (MMAT) is a marketing agency based in Manchester, serving growing businesses across the UK. We work as your outsourced marketing department: you get a complete marketing function without the cost of building an in-house team.</p>
+        <p>Social media, content and video, design, websites, email and advertising are planned, produced and reported every month under a single agreement. You deal with one accountable team instead of managing several freelancers and suppliers.</p>
+        <p>Every Mastermind Marketing Agency Tech (MMAT) contract starts with a free check of 3 places you could be losing bookings, so you can see what we would improve before you commit to anything.</p>
+      </div>
+      <div>
+        <img class="side-pic" src="/public/images/site/manchester.webp" alt="Curved glass office building in Manchester under a blue sky" width="900" height="600" loading="lazy" decoding="async" />
+      <div class="sectors" aria-label="MMAT at a glance">
+        <span>Based in Manchester</span>
+        <span>Serving clients across the UK</span>
+        <span>One monthly agreement</span>
+        <span>Results reported every month</span>
+      </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq" style="padding-top:0">
     <div class="wrap">
@@ -1038,11 +1173,11 @@
       <div class="faq">
         <details>
           <summary>How does the contract work?</summary>
-          <p>We begin with a free mini audit of your online presence. If we are a good fit, you receive a scoped monthly proposal in writing, covering services, deliverables and price. Contracts have a three-month initial term so you can judge us on results, then continue on a rolling monthly basis.</p>
+          <p>We begin with a free check of 3 places you could be losing bookings. If we are a good fit, you receive a monthly plan in writing, covering the work and the price. Contracts have a three-month initial term so you can judge us on results, then continue on a rolling monthly basis.</p>
         </details>
         <details>
-          <summary>What is the New Year offer?</summary>
-          <p>New clients receive a reduced rate for the first three months of their contract, after which our standard rate applies (from £300/month for small businesses, from £500/month for the Growth Retainer and from £800/month with events). Tell us what you need and we will confirm your exact rate in writing, with no obligation.</p>
+          <summary>What if you miss something on my plan?</summary>
+          <p>If we miss anything on your agreed plan for the month, we'll finish it free and take £40 off your next month. This applies when you've sent us what we need and approved the plan on time. We promise the work, not a number of bookings, and we show you the real figures every month.</p>
         </details>
         <details>
           <summary>Do you work with businesses outside Manchester?</summary>
@@ -1050,7 +1185,7 @@
         </details>
         <details>
           <summary>Can you build just a website?</summary>
-          <p>Yes. We build business, corporate and e-commerce websites from £800. We recommend pairing a build with monthly website care so your site stays secure, up to date and continually improved. Most clients choose a retainer that includes website care.</p>
+          <p>Yes. We build business, corporate and e-commerce websites from £800. Small website updates are included in our monthly plans. Full website care is quoted separately.</p>
         </details>
         <details>
           <summary>What do you need from us each month?</summary>
@@ -1058,7 +1193,7 @@
         </details>
         <details>
           <summary>How do we start?</summary>
-          <p>Complete the enquiry form below or email info@mastermindagency.co.uk. We will reply with next steps and arrange your free mini audit.</p>
+          <p>Complete the enquiry form below or email info@mastermindagency.co.uk. We will reply with next steps and arrange your free check.</p>
         </details>
       </div>
       </div>
@@ -1074,7 +1209,7 @@
           <h2>Let's discuss your marketing</h2>
           <p>Tell us about your business and what you need support with each month. We'll reply with next steps and, where there's a fit, a scoped contract proposal — with no obligation.</p>
           <div class="contact-lines">
-            <div><small>Email</small><a href="mailto:info@mastermindagency.co.uk?subject=Contract%20enquiry%20—%20Mastermind%20Agency">info@mastermindagency.co.uk</a></div>
+            <div><small>Email</small><a href="mailto:info@mastermindagency.co.uk?subject=Contract%20enquiry%20—%20Mastermind%20Marketing%20Agency%20Tech%20(MMAT)">info@mastermindagency.co.uk</a></div>
             <div><small>Phone / WhatsApp</small><a href="https://wa.me/447867052592" target="_blank" rel="noopener">+44 7867 052592</a></div>
             <div><small>Location</small><span>Manchester, UK · Serving clients across the UK, Nigeria and internationally</span></div>
           </div>
@@ -1092,7 +1227,7 @@
               <option>Content &amp; video production</option>
               <option>Design support</option>
               <option>Website build &amp; care</option>
-              <option>Email marketing &amp; automation</option>
+              <option>Email to regular customers</option>
               <option>Advertising &amp; lead generation</option>
               <option>A combination — full digital partner</option>
             </select>
@@ -1113,19 +1248,19 @@
   <div class="wrap">
     <div class="cols">
       <div class="about">
-        <a class="brand" href="#top"><img src="/public/images/logo.png" alt="" width="34" height="34" />Mastermind <span>Agency</span></a>
+        <a class="brand" href="#top"><img src="/public/images/logo.png" alt="" width="34" height="34" /><b class="brand-name">MMAT <small>Mastermind Marketing Agency Tech</small></b></a>
         <p>Your outsourced marketing department. Social media, content, design, websites, email and advertising, delivered monthly from Manchester.</p>
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="#results">Results</a></li><li><a href="#services">Services</a></li><li><a href="#work">Our work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+        <ul><li><a href="#results">Results</a></li><li><a href="#services">Services</a></li><li><a href="#work">Our work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
         <ul><li><a href="mailto:info@mastermindagency.co.uk">info@mastermindagency.co.uk</a></li><li><a href="https://wa.me/447867052592" target="_blank" rel="noopener">+44 7867 052592</a></li><li>Manchester, United Kingdom</li></ul>
       </div>
     </div>
-    <div class="legal"><span>© 2026 Mastermind Agency. All rights reserved.</span><span>Manchester, UK</span></div>
+    <div class="legal"><span>© 2026 Mastermind Marketing Agency Tech (MMAT). All rights reserved.</span><span>Manchester, UK</span></div>
   </div>
 </footer>
 
@@ -1498,7 +1633,7 @@
    CLIENTS & WORK SECTION: logo filters and card scroll animation
    ===================================================================== */
 (function () {
-  var section = document.getElementById('clients');
+  var section = document.getElementById('clients-work');
   if (!section) return;
 
   // Category keys used by data-cat on each logo, and how they're announced.
@@ -1546,6 +1681,8 @@
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
   cards.forEach(function (c) { io.observe(c); });
 })();
+  (function(){var b=document.getElementById('reelPause'),r=document.getElementById('reel');if(!b||!r)return;
+    b.addEventListener('click',function(){var p=r.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.textContent=p?'Play':'Pause';});})();
 </script>
 </body>
 </html>
