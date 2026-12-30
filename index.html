@@ -204,6 +204,33 @@
     .hero{padding:56px 0 0}
   }
 
+  /* ---------- Moving strip of real work (hero) ---------- */
+  .reel{margin-top:56px;position:relative;overflow:hidden}
+  .reel-track{display:flex;gap:16px;width:max-content;padding:4px 8px;animation:reel 60s linear infinite}
+  .reel:hover .reel-track,.reel.paused .reel-track{animation-play-state:paused}
+  @keyframes reel{to{transform:translateX(-50%)}}
+  .reel-set{display:flex;gap:16px;margin:0;padding:0;list-style:none}
+  .reel-set li{width:232px;flex:none;text-align:left}
+  .reel-set img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:14px;background:var(--line)}
+  .reel-set span{display:block;margin-top:9px;color:var(--muted);font-weight:600;font-size:.84rem;line-height:1.35}
+  .reel-pause{display:block;margin:18px auto 0;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink-2);font:600 .8rem/1 "Manrope",sans-serif;padding:10px 18px;cursor:pointer}
+  @media (max-width:760px){ .reel{margin-top:40px} .reel-set li{width:168px} .reel-track,.reel-set{gap:12px} }
+  @media (prefers-reduced-motion: reduce){ .reel{overflow-x:auto} .reel-track{animation:none} .reel-set[aria-hidden],.reel-pause{display:none} }
+
+  /* ---------- Client logos ---------- */
+  section.brands{background:var(--dark);padding:72px 0}
+  .brands h2{color:#fff;text-align:center;font-size:clamp(1.6rem,3vw,2.1rem);font-weight:600;letter-spacing:-.028em;line-height:1.15}
+  .brands .sub{color:var(--dark-muted);text-align:center;margin-top:10px}
+  .brands ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .brands li{height:124px;border-radius:12px;background:var(--dark-2);display:flex;align-items:center;justify-content:center;padding:18px}
+  .brands img{max-width:100%;max-height:84px;width:auto;height:auto;object-fit:contain;opacity:.85;transition:opacity .2s}
+  .brands li:hover img{opacity:1}
+  @media (max-width:980px){ .brands ul{grid-template-columns:repeat(4,1fr)} }
+  @media (max-width:640px){ section.brands{padding:56px 0} .brands ul{grid-template-columns:repeat(3,1fr);gap:8px} .brands li{height:96px;padding:12px} .brands img{max-height:64px} }
+
+  /* Pictures beside text */
+  .side-pic{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius);display:block;margin-bottom:14px}
+
   /* ---------- Sections ---------- */
   section{padding:96px 0}
   section.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -227,6 +254,8 @@
   .case .meta{margin-top:18px;color:var(--muted);font-size:.88rem;font-weight:600}
   .case .metric{border-radius:12px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:200px;
     background:radial-gradient(420px 220px at 100% 0%, rgba(176,37,95,.35), transparent 70%),var(--dark);color:#fff}
+  .case .metric.photo{background:linear-gradient(rgba(16,18,23,.15),rgba(16,18,23,.88)),url(/public/images/site/last-card-celebration.webp) center/cover;min-height:260px}
+  .case .metric.photo span{color:#fff}
   .case .metric b{font-family:"Sora",sans-serif;font-weight:600;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.05;letter-spacing:-.03em}
   .case .metric span{font-weight:500;font-size:.95rem;color:var(--dark-muted)}
 
@@ -444,6 +473,34 @@
         <a class="btn ghost" href="#pricing">View pricing</a>
       </div>
       <p class="note">It starts with the free check. Plans are then from £399 a month, for 3 months to start.</p>
+    </div>
+    <!-- Moving strip of real client work. To change a picture, edit BOTH lists. -->
+    <div class="reel" id="reel" role="group" aria-label="Examples of our work">
+      <div class="reel-track">
+        <ul class="reel-set">
+          <li><img src="/public/images/site/last-card-room.webp" alt="Last Card restaurant dressed for a birthday dinner" width="560" height="700" decoding="async" /><span>Last Card, promo film</span></li>
+          <li><img src="/public/images/site/life-is-good-ad.webp" alt="Recruitment advert for Life Is Good Global Care showing a smiling nurse" width="560" height="700" decoding="async" /><span>Life Is Good Global Care, recruitment ad</span></li>
+          <li><img src="/public/images/site/last-card-food.webp" alt="Grilled meat with peppers and onions from the Last Card film" width="560" height="700" decoding="async" /><span>Last Card, food content</span></li>
+          <li><img src="/public/images/site/training-theatre-poster.webp" alt="Poster for The Training Theatre reading Stay relevant, stay competitive, keep learning" width="560" height="700" decoding="async" /><span>The Training Theatre, poster</span></li>
+          <li><img src="/public/images/site/last-card-halloween.webp" alt="Halloween party artwork for Last Card" width="560" height="700" decoding="async" /><span>Last Card, event promotion</span></li>
+          <li><img src="/public/images/site/window-portrait.webp" alt="Man in a white shirt standing by window blinds" width="560" height="700" decoding="async" /><span>Portrait, photography</span></li>
+          <li><img src="/public/images/site/last-card-table.webp" alt="Restaurant table set with flowers and rose petals" width="560" height="700" decoding="async" /><span>Last Card, venue content</span></li>
+          <li><img src="/public/images/site/motorway.webp" alt="Motorway under a dramatic sky" width="560" height="700" decoding="async" /><span>Landscape, photography</span></li>
+        </ul>
+        <ul class="reel-set" aria-hidden="true">
+          <li><img src="/public/images/site/last-card-room.webp" alt="" width="560" height="700" decoding="async" /><span>Last Card, promo film</span></li>
+          <li><img src="/public/images/site/life-is-good-ad.webp" alt="" width="560" height="700" decoding="async" /><span>Life Is Good Global Care, recruitment ad</span></li>
+          <li><img src="/public/images/site/last-card-food.webp" alt="" width="560" height="700" decoding="async" /><span>Last Card, food content</span></li>
+          <li><img src="/public/images/site/training-theatre-poster.webp" alt="" width="560" height="700" decoding="async" /><span>The Training Theatre, poster</span></li>
+          <li><img src="/public/images/site/last-card-halloween.webp" alt="" width="560" height="700" decoding="async" /><span>Last Card, event promotion</span></li>
+          <li><img src="/public/images/site/window-portrait.webp" alt="" width="560" height="700" decoding="async" /><span>Portrait, photography</span></li>
+          <li><img src="/public/images/site/last-card-table.webp" alt="" width="560" height="700" decoding="async" /><span>Last Card, venue content</span></li>
+          <li><img src="/public/images/site/motorway.webp" alt="" width="560" height="700" decoding="async" /><span>Landscape, photography</span></li>
+        </ul>
+      </div>
+      <button type="button" class="reel-pause" id="reelPause" aria-pressed="false">Pause</button>
+    </div>
+    <div class="wrap">
       <div class="clients">
         <span class="eyebrow">Trusted by</span>
         <div class="row">
@@ -498,7 +555,7 @@
             </div>
             <p class="meta">Social growth &amp; promo content · Restaurant / hospitality</p>
           </div>
-          <div class="metric"><b>Orders +70%</b><span>Plus +1,000 followers in 3 months</span></div>
+          <div class="metric photo"><b>Orders +70%</b><span>Plus +1,000 followers in 3 months</span></div>
         </article>
         <article class="case">
           <div>
@@ -515,6 +572,28 @@
           <div class="metric"><b>~3 years</b><span>Of continuous support, ongoing</span></div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- CLIENT LOGOS: always one colour, never linked. To add one, copy an <li> line. -->
+  <section class="brands" id="clients" aria-labelledby="brandsTitle">
+    <div class="wrap">
+      <h2 id="brandsTitle">Brands we've worked with</h2>
+      <p class="sub">From restaurants and hotels to churches and consultancies.</p>
+      <ul>
+        <li><img src="/public/images/clients/last-card.webp" alt="Last Card" width="318" height="170" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/lujo41-hotel.webp" alt="Lujo41 Hotel" width="184" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/double-dove.webp" alt="Double Dove Consult" width="251" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/skytop-services.webp" alt="Skytop Services" width="295" height="236" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/perfectionbiz.webp" alt="Perfectionbiz Digital Agency" width="480" height="171" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/moz-one.webp" alt="Moz One Executive Guest Rooms" width="392" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/asher.webp" alt="ASHERS" width="480" height="134" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/jamal.webp" alt="Jamal" width="207" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/dr-nama.webp" alt="Dr. Nama" width="279" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/jesus-sanctuary.webp" alt="Jesus Sanctuary Northampton" width="239" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/rccg.webp" alt="The Redeemed Christian Church of God" width="240" height="240" loading="lazy" decoding="async" /></li>
+        <li><img src="/public/images/clients/airbnb-illusion.webp" alt="Airbnb Illusion" width="480" height="180" loading="lazy" decoding="async" /></li>
+      </ul>
     </div>
   </section>
 
@@ -669,6 +748,8 @@
         <p>We work on contract with organisations across the UK that want a dependable digital partner — a care provider that needs recruitment creative every month, a restaurant building its audience and orders, a growing firm whose marketing has outgrown in-house efforts, or a larger company that needs reliable content and design capacity without adding headcount.</p>
         <p>If your business needs marketing, content, design or web support delivered consistently and measured properly, a Mastermind contract is designed for you. Over more than five years we have served 50+ clients and delivered 200+ projects.</p>
       </div>
+      <div>
+        <img class="side-pic" src="/public/images/site/last-card-rice.webp" alt="Plate of fried rice from our Last Card restaurant content" width="720" height="500" loading="lazy" decoding="async" />
       <div class="sectors" aria-label="Sectors we serve">
         <span>Care homes &amp; healthcare staffing</span>
         <span>Hospitality &amp; food businesses</span>
@@ -678,6 +759,7 @@
         <span>IT &amp; technology companies</span>
         <span>Established &amp; larger companies</span>
         <span>Training &amp; education providers</span>
+      </div>
       </div>
     </div>
   </section>
@@ -873,11 +955,14 @@
         <p>Social media, content and video, design, websites, email and advertising are planned, produced and reported every month under a single agreement. You deal with one accountable team instead of managing several freelancers and suppliers.</p>
         <p>Every Mastermind Marketing Agency Tech (MMAT) contract starts with a free check of 3 places you could be losing bookings, so you can see what we would improve before you commit to anything.</p>
       </div>
+      <div>
+        <img class="side-pic" src="/public/images/site/manchester.webp" alt="Curved glass office building in Manchester under a blue sky" width="900" height="600" loading="lazy" decoding="async" />
       <div class="sectors" aria-label="MMAT at a glance">
         <span>Based in Manchester</span>
         <span>Serving clients across the UK</span>
         <span>One monthly agreement</span>
         <span>Results reported every month</span>
+      </div>
       </div>
     </div>
   </section>
@@ -1348,6 +1433,10 @@
     }
   }
 })();
+</script>
+<script>
+  (function(){var b=document.getElementById('reelPause'),r=document.getElementById('reel');if(!b||!r)return;
+    b.addEventListener('click',function(){var p=r.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.textContent=p?'Play':'Pause';});})();
 </script>
 </body>
 </html>
