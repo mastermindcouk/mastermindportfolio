@@ -246,7 +246,11 @@
   .svc li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
   /* Pricing */
-  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:stretch;max-width:860px;margin-left:auto;margin-right:auto}
+  .promise{max-width:860px;margin:20px auto 0;background:var(--accent-soft);border-radius:var(--radius);padding:26px 28px;text-align:center}
+  .promise h3{font-size:1.12rem;color:var(--accent);margin-bottom:8px}
+  .promise p{color:var(--ink);font-weight:600;margin:0 auto;max-width:60ch}
+  .promise p.small{color:var(--ink-2);font-weight:500;font-size:.92rem;margin-top:8px}
   @media (max-width:900px){ .pricing{grid-template-columns:1fr} }
   .price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
   .price-card.featured{border:2px solid var(--ink)}
@@ -412,7 +416,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
-    <a class="btn small" href="#contact">Book a free audit</a>
+    <a class="btn small" href="#contact">Get your free check</a>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#results">Results</a>
@@ -422,7 +426,7 @@
     <a href="#process">How it works</a>
     <a href="#about">About</a>
     <a href="#faq">FAQ</a>
-    <a href="#contact">Book a free audit</a>
+    <a href="#contact">Get your free check</a>
   </div>
 </header>
 
@@ -431,15 +435,15 @@
   <!-- HERO -->
   <div class="hero">
     <div class="wrap">
-      <span class="promo-pill"><i></i> New Year offer: reduced rates for new clients</span>
+      <span class="promo-pill"><i></i> Free check: 3 places you could be losing bookings</span>
       <span class="kicker">Manchester-based · Serving clients across the UK</span>
       <h1>Your outsourced marketing department, <span class="accent">on contract.</span></h1>
-      <p class="lede">Mastermind Marketing Agency Tech (MMAT) gives growing businesses a complete marketing function without the cost of an in-house team. Social media, content and video, design, websites, email and advertising — planned, produced and reported every month under a single agreement, by one accountable team.</p>
+      <p class="lede">When your business gets busy, your marketing is the first thing to stop. We run it for you every month with one aim: more calls, messages and bookings from local people. We record where you are on day 1 and show you what changed each month.</p>
       <div class="cta-row">
-        <a class="btn" href="#contact">Book a free mini audit</a>
+        <a class="btn" href="#contact">Get your free check</a>
         <a class="btn ghost" href="#pricing">View pricing</a>
       </div>
-      <p class="note">Every engagement begins with a free mini audit, followed by a scoped monthly contract with a three-month initial term — so you can judge us on results.</p>
+      <p class="note">It starts with the free check. Monthly marketing is then £400 a month, for 3 months to start.</p>
       <div class="clients">
         <span class="eyebrow">Trusted by</span>
         <div class="row">
@@ -548,16 +552,16 @@
           <ul><li>Business &amp; e-commerce websites</li><li>Redesign &amp; optimisation</li><li>Maintenance &amp; updates included</li></ul>
         </article>
         <article class="svc">
-          <div class="top"><span class="num">05</span><span class="tag">Monthly</span></div>
+          <div class="top"><span class="num">05</span><span class="tag">Quoted separately</span></div>
           <h3>Email Marketing &amp; Automation</h3>
           <p>Campaigns and automated customer journeys that nurture leads into customers — with follow-ups that never depend on someone remembering to send them.</p>
           <ul><li>Email campaigns &amp; newsletters</li><li>Automated follow-up sequences</li><li>Lead nurturing workflows</li></ul>
         </article>
         <article class="svc">
-          <div class="top"><span class="num">06</span><span class="tag">Monthly</span></div>
-          <h3>Advertising &amp; Business Automation</h3>
-          <p>Paid campaigns managed for leads and sales, plus communication automation — SMS reminders and customer messaging systems built on platforms such as Twilio.</p>
-          <ul><li>Facebook &amp; Instagram Ads</li><li>Lead generation campaigns</li><li>SMS &amp; appointment reminders</li></ul>
+          <div class="top"><span class="num">06</span><span class="tag">Quoted separately</span></div>
+          <h3>Advertising</h3>
+          <p>Facebook and Instagram adverts, planned and managed to bring in enquiries. You pay the platform directly for the adverts themselves.</p>
+          <ul><li>Facebook &amp; Instagram Ads</li><li>Lead generation campaigns</li><li>Clear monthly results</li></ul>
         </article>
       </div>
     </div>
@@ -569,58 +573,46 @@
       <div class="sec-head center">
         <p class="sec-label">Pricing</p>
         <h2>Transparent monthly pricing</h2>
-        <p>Every contract begins with a free mini audit, so the scope fits your business before you commit. New clients joining under our New Year offer receive a reduced rate for their first three months, after which the standard rate applies.</p>
+        <p>Start with a free check of 3 places you could be losing bookings. Then choose a plan, with the work and the price in writing before you commit.</p>
       </div>
       <div class="pricing">
-        <article class="price-card">
-          <span class="plan">For small businesses</span>
-          <h3>Starter Retainer</h3>
-          <p class="price">£300–£500 <small>/ month</small></p>
-          <span class="offer">Reduced rate for your first 3 months</span>
-          <p class="desc">For businesses that need their social media and content handled properly every week, without hiring in-house.</p>
-          <ul>
-            <li>Social media management &amp; scheduling</li>
-            <li>Content planned around your offers</li>
-            <li>Design for posts, offers &amp; print</li>
-            <li>Google profile kept up to date</li>
-            <li>Monthly performance report</li>
-          </ul>
-          <a class="btn" href="#contact">Request a quote</a>
-        </article>
         <article class="price-card featured">
-          <span class="ribbon">Most popular</span>
-          <span class="plan">Full marketing department</span>
-          <h3>Growth Retainer</h3>
-          <p class="price">From £500 <small>/ month</small></p>
-          <span class="offer">Reduced rate for your first 3 months</span>
-          <p class="desc">Your full outsourced marketing department — content, video, email and ads working together on one plan.</p>
+          <span class="plan">For small businesses</span>
+          <h3>Monthly Marketing</h3>
+          <p class="price">£400 <small>/ month</small></p>
+          <p class="desc">Your marketing run for you every month, with one aim: more calls, messages and bookings.</p>
           <ul>
-            <li class="lead">Everything in Starter, plus:</li>
-            <li>Video &amp; reels production</li>
-            <li>Email campaigns &amp; follow-up automation</li>
-            <li>Facebook &amp; Instagram ads management</li>
-            <li>Website care &amp; updates included</li>
-            <li>Monthly plan informed by results</li>
+            <li>Fresh reasons to visit every week: 8 posts and 2 videos a month</li>
+            <li>Scheduling and replies on 2 platforms</li>
+            <li>1 promotion design</li>
+            <li>Google profile kept up to date</li>
+            <li>Small website updates</li>
+            <li>Your calls, messages and bookings, compared with day 1</li>
           </ul>
-          <a class="btn" href="#contact">Request a quote</a>
+          <a class="btn" href="#contact">Get your free check</a>
         </article>
         <article class="price-card">
-          <span class="plan">Events &amp; campaigns</span>
-          <h3>Growth + Events</h3>
+          <span class="plan">For restaurants and venues</span>
+          <h3>Marketing + Events</h3>
           <p class="price">From £800 <small>/ month</small></p>
-          <span class="offer">Reduced rate for your first 3 months</span>
-          <p class="desc">For restaurants, venues and larger companies that need campaigns and events planned, promoted and filmed.</p>
+          <p class="desc">An event at your own venue, planned, promoted and filmed by us, on top of your monthly marketing.</p>
           <ul>
-            <li class="lead">Everything in Growth, plus:</li>
-            <li>Event concepts, planning &amp; promotion</li>
-            <li>Event filming &amp; recap edits</li>
-            <li>Campaign creative end to end</li>
-            <li>Priority turnaround</li>
+            <li class="lead">Everything in Monthly Marketing, plus:</li>
+            <li>1 small event a month, planned for up to 50 guests</li>
+            <li>Flyers, posters and table cards</li>
+            <li>Online promotion before the event</li>
+            <li>1 person there to help on the day</li>
+            <li>Photos and a short recap video</li>
           </ul>
-          <a class="btn" href="#contact">Request a quote</a>
+          <a class="btn" href="#contact">Ask about events</a>
         </article>
       </div>
-      <p class="price-note">Your exact rate depends on scope and is confirmed in writing before you decide. Contracts have a three-month initial term, then continue on a rolling monthly basis. Standalone website builds are also available from £800, with optional monthly care.</p>
+      <div class="promise">
+        <h3>Our promise</h3>
+        <p>If we miss anything on your agreed plan for the month, we'll finish it free and take £40 off your next month.</p>
+        <p class="small">This applies when you've sent us what we need and approved the plan on time.</p>
+      </div>
+      <p class="price-note">Plans run for 3 months to start, then month by month. Adverts, email campaigns, larger events and website builds (from £800) are quoted separately. For events, you pay directly for food, performers, venue hire and licences.</p>
     </div>
   </section>
 
@@ -638,13 +630,13 @@
             <li>A monthly content &amp; campaign plan</li>
             <li>Posts, designs and videos produced and published</li>
             <li>Your Google profile and listings kept current</li>
-            <li>Customer replies, offers and promotions managed</li>
+            <li>Replies to messages and comments on 2 platforms</li>
           </ul>
         </div>
         <div class="included-card">
           <h3>Measured, not guessed</h3>
           <ul>
-            <li>A clear monthly report on the numbers that matter</li>
+            <li>Your calls, messages and bookings, compared with day 1</li>
             <li>Next month's plan adjusted to what worked</li>
             <li>One consistent team that knows your business</li>
             <li>Everything scoped and priced in writing, up front</li>
@@ -661,7 +653,7 @@
         <p class="sec-label">Who we work with</p>
         <h2>From small businesses to established companies</h2>
         <p>We work on contract with organisations across the UK that want a dependable digital partner — a care provider that needs recruitment creative every month, a restaurant building its audience and orders, a growing firm whose marketing has outgrown in-house efforts, or a larger company that needs reliable content and design capacity without adding headcount.</p>
-        <p>If your business needs marketing, content, design, web or automation delivered consistently and measured properly, a Mastermind contract is designed for you. Over more than five years we have served 50+ clients and delivered 200+ projects.</p>
+        <p>If your business needs marketing, content, design or web support delivered consistently and measured properly, a Mastermind contract is designed for you. Over more than five years we have served 50+ clients and delivered 200+ projects.</p>
       </div>
       <div class="sectors" aria-label="Sectors we serve">
         <span>Care homes &amp; healthcare staffing</span>
@@ -865,7 +857,7 @@
         <h2>About Mastermind Marketing Agency Tech (MMAT)</h2>
         <p>Mastermind Marketing Agency Tech (MMAT) is a marketing agency based in Manchester, serving growing businesses across the UK. We work as your outsourced marketing department: you get a complete marketing function without the cost of building an in-house team.</p>
         <p>Social media, content and video, design, websites, email and advertising are planned, produced and reported every month under a single agreement. You deal with one accountable team instead of managing several freelancers and suppliers.</p>
-        <p>Every Mastermind Marketing Agency Tech (MMAT) contract starts with a free mini audit, so you can see what we would improve before you commit to anything.</p>
+        <p>Every Mastermind Marketing Agency Tech (MMAT) contract starts with a free check of 3 places you could be losing bookings, so you can see what we would improve before you commit to anything.</p>
       </div>
       <div class="sectors" aria-label="MMAT at a glance">
         <span>Based in Manchester</span>
@@ -888,11 +880,11 @@
       <div class="faq">
         <details>
           <summary>How does the contract work?</summary>
-          <p>We begin with a free mini audit of your online presence. If we are a good fit, you receive a scoped monthly proposal in writing, covering services, deliverables and price. Contracts have a three-month initial term so you can judge us on results, then continue on a rolling monthly basis.</p>
+          <p>We begin with a free check of 3 places you could be losing bookings. If we are a good fit, you receive a monthly plan in writing, covering the work and the price. Contracts have a three-month initial term so you can judge us on results, then continue on a rolling monthly basis.</p>
         </details>
         <details>
-          <summary>What is the New Year offer?</summary>
-          <p>New clients receive a reduced rate for the first three months of their contract, after which our standard rate applies (from £300/month for small businesses, from £500/month for the Growth Retainer and from £800/month with events). Tell us what you need and we will confirm your exact rate in writing, with no obligation.</p>
+          <summary>What if you miss something on my plan?</summary>
+          <p>If we miss anything on your agreed plan for the month, we'll finish it free and take £40 off your next month. This applies when you've sent us what we need and approved the plan on time. We promise the work, not a number of bookings, and we show you the real figures every month.</p>
         </details>
         <details>
           <summary>Do you work with businesses outside Manchester?</summary>
@@ -900,7 +892,7 @@
         </details>
         <details>
           <summary>Can you build just a website?</summary>
-          <p>Yes. We build business, corporate and e-commerce websites from £800. We recommend pairing a build with monthly website care so your site stays secure, up to date and continually improved. Most clients choose a retainer that includes website care.</p>
+          <p>Yes. We build business, corporate and e-commerce websites from £800. Small website updates are included in our monthly plans. Full website care is quoted separately.</p>
         </details>
         <details>
           <summary>What do you need from us each month?</summary>
@@ -908,7 +900,7 @@
         </details>
         <details>
           <summary>How do we start?</summary>
-          <p>Complete the enquiry form below or email info@mastermindagency.co.uk. We will reply with next steps and arrange your free mini audit.</p>
+          <p>Complete the enquiry form below or email info@mastermindagency.co.uk. We will reply with next steps and arrange your free check.</p>
         </details>
       </div>
       </div>
